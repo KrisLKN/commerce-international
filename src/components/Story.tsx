@@ -37,7 +37,7 @@ const bossSvg = `<svg viewBox="0 0 440 260" role="img" aria-label="Le boss final
 
 type Mode = "express" | "complet";
 
-export function Welcome({ levels, onStart }: { levels: number; onStart: (name: string, mode: Mode) => void }) {
+export function Welcome({ levels, nq, onStart, onQuiz }: { levels: number; nq: number; onStart: (name: string, mode: Mode) => void; onQuiz: (name: string) => void }) {
   const [name, setName] = useState("");
   const start = (mode: Mode) => onStart(name.trim() || "Matelot", mode);
   return (
@@ -59,13 +59,18 @@ export function Welcome({ levels, onStart }: { levels: number; onStart: (name: s
           <span>Toutes les notions des PDF : 72 cartes, rédactions, texte inédit, boss de 133 questions.</span>
           <b>Embarquer en version complète →</b>
         </button>
+        <button className="mode qz" type="button" onClick={() => onQuiz(name.trim() || "Matelot")}>
+          <span className="mt">Quiz direct</span><span className="md">à la carte</span>
+          <span>Droit aux questions ({nq}) : par thème, au hasard, ou tes erreurs. Chaque réponse est suivie du rappel du cours en schéma.</span>
+          <b>Aller à la salle des quiz →</b>
+        </button>
       </div>
-      <p className="note">Durées estimées, pas mesurées. Tu pourras changer de version en cours de route.</p>
+      <p className="note">Durées estimées, pas mesurées. Tu pourras changer de version en cours de route, et la salle des quiz reste accessible à tout moment (bouton « Quiz » en haut).</p>
     </section>
   );
 }
 
-export function Resume({ name, label, mode, onGo, onSwitch }: { name: string; label: string; mode: Mode; onGo: () => void; onSwitch: () => void }) {
+export function Resume({ name, label, mode, onGo, onSwitch, onQuiz }: { name: string; label: string; mode: Mode; onGo: () => void; onSwitch: () => void; onQuiz: () => void }) {
   return (
     <section className="stage scene">
       <span className="tag">Bon retour à bord</span>
@@ -73,6 +78,7 @@ export function Resume({ name, label, mode, onGo, onSwitch }: { name: string; la
       <p className="lead">Version <b>{mode === "express" ? "express (≈ 1 h)" : "complète (≈ 4 h 30)"}</b>. Tu reprends à : <b>{label}</b>.</p>
       <div className="row">
         <button className="btn fill big-btn" onClick={onGo}>Reprendre le voyage →</button>
+        <button className="btn" onClick={onQuiz}>Salle des quiz</button>
         <button className="btn" onClick={onSwitch}>{mode === "express" ? "Passer en version complète" : "Passer en version express (≈ 1 h)"}</button>
       </div>
       <p className="note">Changer de version garde tes escales réussies et te place au début de l'escale en cours.</p>

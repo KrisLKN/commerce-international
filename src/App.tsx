@@ -10,8 +10,8 @@ import { TEXTS, type WriteQ } from "./data/writing";
 type Card = { t: string; v: string; w: string; h: string; m: string; ex?: string; check?: Check | null; game?: string; write?: WriteQ; text?: string };
 type Level = { name: string; t: string; s: string; q: string[]; cards: Card[]; express: Card[] };
 export type Mode = "express" | "complet";
-type Q = { th: string; q: string; o: string[]; a: number; e: string; core?: boolean };
-type Save = { v?: number; xp: number; lv: Record<number, { stars: number; best: number }>; boss?: number; seen?: Record<string, 1>; name?: string; pos?: View; finished?: boolean; mode?: Mode };
+type Q = { th: string; q: string; o: string[]; a: number; e: string; core?: boolean; ref?: { li: number; set: "express" | "cards"; ci: number } };
+type Save = { v?: number; xp: number; lv: Record<number, { stars: number; best: number }>; boss?: number; seen?: Record<string, 1>; name?: string; pos?: View; finished?: boolean; mode?: Mode; wrong?: number[] };
 
 const shuffle = <T,>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const PASS = 0.7;
@@ -40,7 +40,7 @@ function migrate(s: Save): Save {
 }
 function load(): Save { try { return migrate({ xp: 0, lv: {}, ...JSON.parse(localStorage.getItem("ci-jeu-v1") || "{}") }); } catch { return { v: 2, xp: 0, lv: {} }; } }
 
-type View = { k: "welcome" } | { k: "resume" } | { k: "voyage"; li: number } | { k: "bossIntro" } | { k: "ending" } | { k: "map" } | { k: "intro"; li: number } | { k: "card"; li: number; ci: number } | { k: "quiz"; li: number | "boss"; retry?: Q[] } | { k: "text"; id: string };
+type View = { k: "welcome" } | { k: "resume" } | { k: "voyage"; li: number } | { k: "bossIntro" } | { k: "ending" } | { k: "map" } | { k: "intro"; li: number } | { k: "card"; li: number; ci: number } | { k: "quiz"; li: number | "boss"; retry?: Q[] } | { k: "text"; id: string } | { k: "room" } | { k: "drill"; key: string; ids?: number[] };
 type Go = (v: View) => void;
 
 function posLabel(v?: View) {
@@ -69,10 +69,10 @@ export default function App() {
 
   return (
     <>
-      <TopBar xp={save.xp} journey={journey} ex={ex} stage={stage} onHome={() => (journey ? (save.pos ? setView({ k: "resume" }) : setView({ k: "welcome" })) : setView({ k: "map" }))} />
+      <TopBar xp={save.xp} journey={journey} ex={ex} stage={stage} onQuiz={() => setView({ k: "room" })} onHome={() => (journey ? (save.pos ? setView({ k: "resume" }) : setView({ k: "welcome" })) : setView({ k: "map" }))} />
       <main className="pad"><div className="wrap">
-        {view.k === "welcome" && <Welcome levels={NL} onStart={(name, mode) => { setSave((s) => ({ ...s, name, mode })); go({ k: "voyage", li: 0 }); }} />}
-        {view.k === "resume" && <Resume name={save.name || "Matelot"} label={posLabel(save.pos)} mode={save.mode ?? "complet"} onGo={() => setView(save.pos ?? { k: "voyage", li: 0 })}
+        {view.k === "welcome" && <Welcome levels={NL} nq={QUESTIONS.length} onStart={(name, mode) => { setSave((s) => ({ ...s, name, mode })); go({ k: "voyage", li: 0 }); }} onQuiz={(name) => { setSave((s) => ({ ...s, name })); setView({ k: "room" }); }} />}
+        {view.k === "resume" && <Resume name={save.name || "Matelot"} label={posLabel(save.pos)} mode={save.mode ?? "complet"} onQuiz={() => setView({ k: "room" })} onGo={() => setView(save.pos ?? { k: "voyage", li: 0 })}
           onSwitch={() => { const li = save.pos && "li" in save.pos && typeof save.pos.li === "number" ? save.pos.li : save.pos?.k === "quiz" || save.pos?.k === "bossIntro" ? NL - 1 : 0;
             setSave((s) => ({ ...s, mode: s.mode === "express" ? "complet" : "express", pos: { k: "voyage", li } })); setView({ k: "voyage", li }); }} />}
         {view.k === "voyage" && <Voyage li={view.li} n={NL} name={LEVELS[view.li].name} title={LEVELS[view.li].t} sub={LEVELS[view.li].s} cards={cardsOf(view.li, ex).map((c) => c.t)} quizN={qFor(view.li, ex).length} express={ex} onGo={() => go({ k: "card", li: view.li, ci: 0 })} />}
@@ -84,6 +84,9 @@ export default function App() {
           seen={!!save.seen?.[`${ex ? "x" : ""}${view.li}-${view.ci}`]} markSeen={() => setSave((s) => ({ ...s, seen: { ...s.seen, [`${ex ? "x" : ""}${view.li}-${view.ci}`]: 1 } }))} />}
         {view.k === "text" && <section className="stage scene"><span className="tag">Entraînement libre</span><h2>{TEXTS.find((t) => t.id === view.id)!.title}</h2>
           <TextPractice key={view.id} p={TEXTS.find((t) => t.id === view.id)!} addXp={addXp} /><div className="row"><button className="btn" onClick={() => setView({ k: "map" })}>Retour à la carte libre</button></div></section>}
+        {view.k === "room" && <QuizRoom save={save} go={setView} />}
+        {view.k === "drill" && <Drill key={JSON.stringify(view)} k={view.key} ids={view.ids} save={save} setSave={setSave} go={setView}
+          back={() => setView(journey ? (save.pos ? { k: "resume" } : { k: "welcome" }) : { k: "map" })} backLabel={journey ? (save.pos ? "Reprendre le voyage" : "Accueil") : "Carte libre"} />}
         {view.k === "quiz" && <Quiz key={JSON.stringify(view)} li={view.li} retry={view.retry} save={save} setSave={setSave} go={go} journey={journey} ex={ex} />}
       </div></main>
     </>
@@ -96,11 +99,12 @@ function rankOf(xp: number) {
   return { name: RANKS[i][1], pct: next ? ((xp - RANKS[i][0]) / (next[0] - RANKS[i][0])) * 100 : 100, next };
 }
 
-function TopBar({ xp, journey, ex, stage, onHome }: { xp: number; journey: boolean; ex: boolean; stage: number | null; onHome: () => void }) {
+function TopBar({ xp, journey, ex, stage, onHome, onQuiz }: { xp: number; journey: boolean; ex: boolean; stage: number | null; onHome: () => void; onQuiz: () => void }) {
   const r = rankOf(xp);
   return (
     <header className="top pad"><div className="wrap">
       <button className="home" onClick={onHome}>{journey ? (ex ? "Express" : "Le voyage") : "Carte libre"}{stage ? <span> · escale {stage}/{NL}</span> : null}</button>
+      <button className="qbtn" onClick={onQuiz}>Quiz</button>
       <div className="xpbox"><span className="rank">{r.name}</span><div className="xpbar"><i style={{ width: `${r.pct}%` }} /></div><b>{xp} XP</b></div>
     </div></header>
   );
@@ -125,7 +129,7 @@ function MapView({ save, go }: { save: Save; go: Go }) {
         <div>
           <h1>Carte libre, capitaine {save.name || ""}</h1>
           <p>Le voyage est terminé : toutes les escales sont ouvertes. Revois une partie du cours, refais une épreuve ou retente le boss final pour améliorer ton score.</p>
-          <button className="btn dark" onClick={() => go({ k: "quiz", li: "boss" })}>Retenter le boss final</button>
+          <div className="row"><button className="btn dark" onClick={() => go({ k: "quiz", li: "boss" })}>Retenter le boss final</button><button className="btn dark" onClick={() => go({ k: "room" })}>Salle des quiz</button></div>
         </div>
         <div className="herostats">
           <div><span className="big w">{done}/{NL}</span><span>niveaux réussis</span></div>
@@ -340,4 +344,126 @@ function Quiz({ li, retry, save, setSave, go, journey, ex }: { li: number | "bos
 function Confetti() {
   const bits = useMemo(() => Array.from({ length: 40 }, (_, k) => ({ l: Math.random() * 100, d: Math.random() * 0.8, c: ["#e63a0e", "#120d0b", "#ffb703", "#0b7a3e"][k % 4], r: Math.random() * 360 })), []);
   return <div className="confetti" aria-hidden="true">{bits.map((b, k) => <i key={k} style={{ left: `${b.l}%`, animationDelay: `${b.d}s`, background: b.c, transform: `rotate(${b.r}deg)` }} />)}</div>;
+}
+
+// ---------- Salle des quiz : accès direct aux questions, avec rappel du cours après chaque réponse ----------
+const IDS = QUESTIONS.map((_, i) => i);
+const DRILL_N = 20;
+function drillIds(k: string, save: Save): number[] {
+  if (k === "core") return shuffle(IDS.filter((i) => QUESTIONS[i].core));
+  if (k === "mix") return shuffle(IDS).slice(0, DRILL_N);
+  if (k === "all") return shuffle(IDS);
+  if (k === "errors") return shuffle(save.wrong ?? []);
+  const li = +k.slice(1);
+  return shuffle(IDS.filter((i) => LEVELS[li].q.includes(QUESTIONS[i].th)));
+}
+function drillName(k: string) {
+  if (k === "core") return "Les questions du cœur";
+  if (k === "mix") return `${DRILL_N} questions au hasard`;
+  if (k === "all") return "Tout le cours";
+  if (k === "errors") return "Mes erreurs";
+  return `Escale ${+k.slice(1) + 1} · ${LEVELS[+k.slice(1)].t}`;
+}
+
+function QuizRoom({ save, go }: { save: Save; go: Go }) {
+  const nErr = save.wrong?.length ?? 0;
+  const tiles: [string, string, string, number][] = [
+    ["mix", `${DRILL_N} au hasard`, "Un mélange de tout le cours, ≈ 7 min", DRILL_N],
+    ["core", "Le cœur du cours", "Les questions essentielles, ≈ 13 min", QUESTIONS.filter((q) => q.core).length],
+    ["errors", "Mes erreurs", nErr ? "Les questions ratées, jusqu'à les réussir" : "Aucune erreur enregistrée pour l'instant", nErr],
+    ["all", "Tout le cours", "Toutes les questions, ≈ 45 min", QUESTIONS.length],
+  ];
+  return (
+    <>
+      <section className="hero">
+        <div><h1>Salle des quiz</h1><p>Va droit aux questions. Après chaque réponse : l'explication, puis le <b>rappel du cours</b> avec son schéma. Tes erreurs sont gardées pour les retravailler.</p></div>
+        <div className="herostats"><div><span className="big w">{QUESTIONS.length}</span><span>questions</span></div><div><span className="big w">{nErr}</span><span>erreurs à revoir</span></div></div>
+      </section>
+      <div className="grid">{tiles.map(([k, t, d, n]) => (
+        <button key={k} className={`tile ${k === "mix" ? "giga" : ""}`} disabled={!n} onClick={() => go({ k: "drill", key: k })}>
+          <span className="n">{n}</span><b>{t}</b><span>{d}</span></button>))}</div>
+      <h2 style={{ marginTop: 28 }}>Par thème</h2>
+      <div className="grid">{LEVELS.map((l, i) => (
+        <button key={i} className="tile" onClick={() => go({ k: "drill", key: `L${i}` })}>
+          <span className="n">{i + 1}</span><b>{l.t}</b><span>{QUESTIONS.filter((q) => l.q.includes(q.th)).length} questions</span></button>))}</div>
+    </>
+  );
+}
+
+// Schéma placé dans le texte d'une carte (quand la carte n'a pas de schéma séparé).
+const inlineSvg = (h: string) => h.match(/<svg[\s\S]*?<\/svg>/)?.[0] ?? "";
+
+function Recall({ q }: { q: Q }) {
+  if (!q.ref) return null;
+  const c = LEVELS[q.ref.li][q.ref.set][q.ref.ci];
+  if (!c) return null;
+  const Widget = c.w ? WIDGETS[c.w] : null;
+  return (
+    <div className="recall">
+      <span className="ctag">Rappel du cours · escale {q.ref.li + 1}</span>
+      <h3>{c.t}</h3>
+      {(c.v || inlineSvg(c.h)) && <div className="vis" dangerouslySetInnerHTML={{ __html: c.v || inlineSvg(c.h) }} />}
+      {Widget && <div className="vis"><Widget /></div>}
+      {c.m && <div className="memo">{c.m}</div>}
+    </div>
+  );
+}
+
+function Drill({ k, ids, save, setSave, go, back, backLabel }: { k: string; ids?: number[]; save: Save; setSave: React.Dispatch<React.SetStateAction<Save>>; go: Go; back: () => void; backLabel: string }) {
+  const list = useMemo(() => (ids ? shuffle(ids) : drillIds(k, save)).map((id) => ({ id, ...QUESTIONS[id], opts: shuffle(QUESTIONS[id].o.map((x, j) => ({ x, ok: j === QUESTIONS[id].a }))) })), []); // eslint-disable-line
+  const [i, setI] = useState(0);
+  const [score, setScore] = useState(0);
+  const [combo, setCombo] = useState(0);
+  const [pick, setPick] = useState<number | null>(null);
+  const [wrong, setWrong] = useState<number[]>([]);
+  const n = list.length;
+  const answer = (j: number) => {
+    const q = list[i], ok = q.opts[j].ok;
+    setPick(j);
+    if (ok) { setScore(score + 1); setCombo(combo + 1); }
+    else { setCombo(0); setWrong([...wrong, q.id]); }
+    setSave((s) => {
+      const w = new Set(s.wrong ?? []);
+      if (ok) w.delete(q.id); else w.add(q.id);
+      return { ...s, xp: s.xp + (ok ? 10 : 0), wrong: [...w] };
+    });
+  };
+  if (!n) return <section className="stage result"><p className="lead">Aucune question ici pour l'instant.</p><div className="row"><button className="btn fill" onClick={() => go({ k: "room" })}>Salle des quiz</button></div></section>;
+  if (i >= n) {
+    const pct = Math.round((score / n) * 100);
+    return (
+      <section className="stage result">
+        {pct >= 70 && <Confetti />}
+        <span className="tag">{drillName(k)}</span>
+        <div className="score">{pct} %</div>
+        <p className="lead">{score}/{n} bonnes réponses.{wrong.length ? " Tes erreurs sont gardées dans « Mes erreurs »." : ""}</p>
+        {wrong.length > 0 && <div className="rev"><h3>À revoir</h3>{wrong.map((id) => <p key={id}><b>{QUESTIONS[id].q}</b><br />Réponse : {QUESTIONS[id].o[QUESTIONS[id].a]}. {QUESTIONS[id].e}</p>)}</div>}
+        <div className="row">
+          {wrong.length > 0 && <button className="btn fill" onClick={() => go({ k: "drill", key: k, ids: wrong })}>Refaire mes erreurs</button>}
+          <button className={`btn ${wrong.length ? "" : "fill"}`} onClick={() => go({ k: "drill", key: k })}>Rejouer</button>
+          <button className="btn" onClick={() => go({ k: "room" })}>Salle des quiz</button>
+          <button className="btn" onClick={back}>{backLabel}</button>
+        </div>
+      </section>
+    );
+  }
+  const q = list[i];
+  return (
+    <section className="stage">
+      <div className="shead"><span>{drillName(k)}</span><span className="nw">{i + 1} / {n}</span></div>
+      <div className="bar"><i style={{ width: `${(i / n) * 100}%` }} /></div>
+      <div className="sbody">
+        <div className="qmeta"><span className="tag">{q.th}</span><span>Score {score}</span>{combo >= 2 && <span className="combo">Série × {combo}</span>}</div>
+        <p className="qq">{q.q}</p>
+        <div className="opts">{q.opts.map((o, j) => (
+          <button key={j} disabled={pick !== null} className={`opt ${pick !== null && o.ok ? "good" : ""} ${pick === j && !o.ok ? "bad" : ""}`} onClick={() => answer(j)}>{o.x}</button>))}</div>
+        {pick !== null && <>
+          <div className={`exp ${q.opts[pick].ok ? "ok" : ""}`}><b>{q.opts[pick].ok ? "Juste · +10 XP." : `Non. La bonne réponse : ${q.o[q.a]}.`}</b> {q.e}</div>
+          <Recall q={q} />
+          <div className="row"><button className="btn fill" onClick={() => { setPick(null); setI(i + 1); window.scrollTo(0, 0); }} autoFocus>{i + 1 < n ? "Question suivante" : "Voir le résultat"}</button></div>
+        </>}
+      </div>
+      <div className="snav"><button className="btn" onClick={() => go({ k: "room" })}>Quitter</button><span className="note">{save.xp} XP</span></div>
+    </section>
+  );
 }

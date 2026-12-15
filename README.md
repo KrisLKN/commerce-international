@@ -2,7 +2,7 @@
 
 Jeu de révision du cours de commerce international (BUT3 Science des données) : 9 escales à suivre dans l'ordre, des cartes illustrées à valider, des simulateurs, des mini-jeux, un quiz par niveau (70 % pour débloquer la suite) et un boss final de 133 questions.
 
-Deux versions au choix dès l'accueil : **express** (≈ 1 h, 24 cartes visuelles, 38 questions du cœur + boss de 25) et **complète** (≈ 4 h 30, 72 cartes, 133 questions). Durées estimées.
+Trois entrées dès l'accueil : une **salle des quiz** (accès direct aux questions, par thème, au hasard ou sur ses erreurs, avec le rappel du cours en schéma après chaque réponse), et deux parcours : **express** (≈ 1 h, 24 cartes visuelles, 38 questions du cœur + boss de 25) et **complète** (≈ 4 h 30, 72 cartes, 133 questions). Durées estimées.
 
 Site : https://krislkn.github.io/commerce-international/
 
