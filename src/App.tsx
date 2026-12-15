@@ -4,8 +4,10 @@ import questionsRaw from "./data/questions.json";
 import { CHECKS, EXAMPLES, GAMES, INSERTS, LEVEL_NAMES, RANKS, VISUALS, type Check } from "./data/extra";
 import { WIDGETS } from "./components/Widgets";
 import { BossIntro, Ending, Resume, Voyage, Welcome } from "./components/Story";
+import { TextPractice, WriteBox } from "./components/Write";
+import { RECALL, TEXTS, TO_CHECK, type WriteQ } from "./data/writing";
 
-type Card = { t: string; v: string; w: string; h: string; m: string; ex?: string; check?: Check | null; game?: string };
+type Card = { t: string; v: string; w: string; h: string; m: string; ex?: string; check?: Check | null; game?: string; write?: WriteQ; text?: string };
 type Level = { t: string; s: string; q: string[]; cards: Card[] };
 type Q = { th: string; q: string; o: string[]; a: number; e: string };
 type Save = { xp: number; lv: Record<number, { stars: number; best: number }>; boss?: number; seen?: Record<string, 1>; name?: string; pos?: View; finished?: boolean };
@@ -14,6 +16,7 @@ const shuffle = <T,>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1
 const PASS = 0.7;
 
 // Assemble les niveaux : cartes du cours + question de validation + exemples + mini-jeux.
+const LEVELS_N = (levelsRaw as Level[]).length;
 const LEVELS: Level[] = (levelsRaw as Level[]).map((l, li) => {
   const cards: Card[] = l.cards.map((c, ci) => {
     const card: Card = { ...c, check: CHECKS[li]?.[ci] ?? null };
@@ -28,6 +31,14 @@ const LEVELS: Level[] = (levelsRaw as Level[]).map((l, li) => {
   INSERTS.filter(([a]) => a === li).sort((x, y) => y[1] - x[1]).forEach(([, pos, id, memo]) => {
     cards.splice(pos, 0, { t: GAMES[id].title, v: "", w: "", h: `<p>${GAMES[id].intro} Termine le jeu pour continuer.</p>`, m: memo, game: id, check: null });
   });
+  if (li === LEVELS_N - 1) {
+    cards.push({ t: "Points à vérifier avant le partiel", v: "", w: "", m: "Ce qui manque dans tes documents ne peut pas être appris ici : vérifie-le auprès de la prof ou d'un camarade.", check: null,
+      h: `<p>Ces éléments sont absents ou incomplets dans tes documents de cours. Ouvre chaque carte.</p><div class="cards">${TO_CHECK.map(([t, d]) => `<button class="rc" type="button"><b>${t}</b><span class="hint">Révéler</span><span class="bk">${d}</span></button>`).join("")}</div>` });
+    cards.push({ t: "Texte inédit : entraîne-toi comme au partiel", v: "", w: "", m: "Toujours : citer le texte, puis nommer la notion du cours.", check: null, text: "t1",
+      h: "<p>Un texte que tu n'as jamais vu, des questions comme au partiel. Rédige chaque réponse, puis compare avec les mots-clés et la réponse modèle. Toutes les réponses doivent être corrigées pour continuer.</p>" });
+  }
+  (RECALL[li] || []).forEach((w) => cards.push({ t: "Restitution : rédige ta réponse", v: "", w: "", m: "Au partiel, tu dois écrire les mots exacts du cours : entraîne-toi à les retrouver sans aide.", check: null, write: w,
+    h: "<p>Au partiel, personne ne te propose 4 réponses. Écris la tienne sans regarder le cours, puis corrige-toi.</p>" }));
   return { ...l, cards };
 });
 const QUESTIONS = questionsRaw as Q[];
@@ -35,7 +46,7 @@ const qFor = (li: number) => QUESTIONS.filter((q) => LEVELS[li].q.includes(q.th)
 
 function load(): Save { try { return { xp: 0, lv: {}, ...JSON.parse(localStorage.getItem("ci-jeu-v1") || "{}") }; } catch { return { xp: 0, lv: {} }; } }
 
-type View = { k: "welcome" } | { k: "resume" } | { k: "voyage"; li: number } | { k: "bossIntro" } | { k: "ending" } | { k: "map" } | { k: "intro"; li: number } | { k: "card"; li: number; ci: number } | { k: "quiz"; li: number | "boss"; retry?: Q[] };
+type View = { k: "welcome" } | { k: "resume" } | { k: "voyage"; li: number } | { k: "bossIntro" } | { k: "ending" } | { k: "map" } | { k: "intro"; li: number } | { k: "card"; li: number; ci: number } | { k: "quiz"; li: number | "boss"; retry?: Q[] } | { k: "text"; id: string };
 type Go = (v: View) => void;
 
 function posLabel(v?: View) {
@@ -74,6 +85,8 @@ export default function App() {
         {view.k === "intro" && <Intro li={view.li} done={!!save.lv[view.li]} go={setView} />}
         {view.k === "card" && <CardView key={`${view.li}-${view.ci}`} li={view.li} ci={view.ci} go={go} journey={journey} addXp={addXp}
           seen={!!save.seen?.[`${view.li}-${view.ci}`]} markSeen={() => setSave((s) => ({ ...s, seen: { ...s.seen, [`${view.li}-${view.ci}`]: 1 } }))} />}
+        {view.k === "text" && <section className="stage scene"><span className="tag">Entraînement libre</span><h2>{TEXTS.find((t) => t.id === view.id)!.title}</h2>
+          <TextPractice key={view.id} p={TEXTS.find((t) => t.id === view.id)!} addXp={addXp} /><div className="row"><button className="btn" onClick={() => setView({ k: "map" })}>Retour à la carte libre</button></div></section>}
         {view.k === "quiz" && <Quiz key={JSON.stringify(view)} li={view.li} retry={view.retry} save={save} setSave={setSave} go={go} journey={journey} />}
       </div></main>
     </>
@@ -123,6 +136,10 @@ function MapView({ save, go }: { save: Save; go: Go }) {
           <div><span className="big w">{save.boss ?? 0}%</span><span>meilleur score au boss</span></div>
         </div>
       </section>
+      <section className="stage scene practice"><span className="tag">Comme au partiel</span><h2>Textes inédits à rédiger</h2>
+        <p className="lead">Des textes que tu n'as jamais vus, avec des questions à rédiger toi-même, corrigées par mots-clés et réponse modèle.</p>
+        <div className="row">{TEXTS.map((t) => <button key={t.id} className="btn fill" onClick={() => go({ k: "text", id: t.id })}>{t.title.split(" · ")[0]}</button>)}</div>
+      </section>
       <div className="map" style={{ height: nodes.length * H + 20 }}>
         <svg className="path" viewBox={`0 0 100 ${nodes.length * H + 20}`} preserveAspectRatio="none"><path d={path} /></svg>
         {nodes.map((n, k) => {
@@ -163,12 +180,13 @@ function CardView({ li, ci, go, journey, addXp, seen, markSeen }: { li: number; 
   const L = LEVELS[li], c = L.cards[ci], n = L.cards.length;
   const [checkOk, setCheckOk] = useState(!c.check || seen);
   const [gameOk, setGameOk] = useState(!c.game || seen);
+  const [writeOk, setWriteOk] = useState(!(c.write || c.text) || seen);
   const [rcTotal, setRcTotal] = useState(0);
   const [rcOpen, setRcOpen] = useState(0);
   const body = useRef<HTMLDivElement>(null);
   useEffect(() => { setRcTotal(body.current?.querySelectorAll("button.rc").length ?? 0); }, []);
   const revealOk = seen || rcOpen >= rcTotal;
-  const ok = checkOk && gameOk && revealOk;
+  const ok = checkOk && gameOk && revealOk && writeOk;
   useEffect(() => { if (ok && !seen) markSeen(); }, [ok]); // eslint-disable-line
   const onBody = (e: React.MouseEvent) => {
     const rc = (e.target as HTMLElement).closest("button.rc");
@@ -178,7 +196,7 @@ function CardView({ li, ci, go, journey, addXp, seen, markSeen }: { li: number; 
   };
   const Widget = c.w ? WIDGETS[c.w] : null;
   const next = () => (ci < n - 1 ? go({ k: "card", li, ci: ci + 1 }) : go({ k: "quiz", li }));
-  const missing = !revealOk ? `Ouvre toutes les cartes (${rcOpen}/${rcTotal})` : !gameOk ? "Termine le jeu" : !checkOk ? "Réponds juste à la question de validation" : "";
+  const missing = !revealOk ? `Ouvre toutes les cartes (${rcOpen}/${rcTotal})` : !gameOk ? "Termine le jeu" : !writeOk ? (c.text ? "Rédige et corrige toutes les réponses" : "Rédige puis corrige ta réponse") : !checkOk ? "Réponds juste à la question de validation" : "";
   return (
     <section className="stage">
       <div className="shead"><span>Escale {li + 1} · {LEVEL_NAMES[li]}</span><span className="nw">Carte {ci + 1} / {n}</span></div>
@@ -190,6 +208,8 @@ function CardView({ li, ci, go, journey, addXp, seen, markSeen }: { li: number; 
         {c.game && <div dangerouslySetInnerHTML={{ __html: c.h }} />}
         {c.game && <Game id={c.game} done={gameOk} onDone={() => setGameOk(true)} addXp={addXp} />}
         {!c.game && <div ref={body} onClick={onBody} dangerouslySetInnerHTML={{ __html: c.h }} />}
+        {c.write && <WriteBox w={c.write} done={seen} addXp={addXp} onDone={() => setWriteOk(true)} />}
+        {c.text && <TextPractice p={TEXTS.find((t) => t.id === c.text)!} addXp={addXp} onAllDone={() => setWriteOk(true)} />}
         {c.ex && <div className="ex" dangerouslySetInnerHTML={{ __html: c.ex }} />}
         {c.m && <div className="memo">{c.m}</div>}
         {c.check && <CheckBox c={c.check} solved={checkOk} onSolve={(first) => { setCheckOk(true); if (first) addXp(10); }} />}
