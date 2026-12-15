@@ -1,6 +1,6 @@
 # Le jeu du commerce international
 
-Jeu de révision du cours de commerce international (BUT3 Science des données) : 8 niveaux verrouillés, des cartes illustrées à valider, des simulateurs, des mini-jeux, un quiz par niveau (70 % pour débloquer la suite) et un boss final de 92 questions.
+Jeu de révision du cours de commerce international (BUT3 Science des données) : 9 escales à suivre dans l'ordre, des cartes illustrées à valider, des simulateurs, des mini-jeux, un quiz par niveau (70 % pour débloquer la suite) et un boss final de 133 questions.
 
 Site : https://krislkn.github.io/commerce-international/
 
@@ -17,7 +17,8 @@ Chaque push sur `main` construit le site (Vite + React + TypeScript) et le publi
 
 ## Où modifier le contenu
 
-- `src/data/levels.json` : les cartes du cours (titre, schéma SVG, texte, aide-mémoire).
-- `src/data/extra.ts` : questions de validation des cartes, exemples, mini-jeux, noms des niveaux et rangs.
-- `src/data/questions.json` : la banque de questions des quiz.
-- `src/components/Widgets.tsx` : les simulateurs (Ricardo, économies d'échelle, droit de douane / quota, taux de change, taux de couverture).
+- `src/data/course.json` : tout le cours, escale par escale (nom, titre, cartes avec schéma SVG, texte, aide-mémoire, question de validation, mini-jeu, question à rédiger).
+- `src/data/questions.json` : la banque de questions des épreuves et du boss final (thème = escale).
+- `src/data/extra.ts` : les mini-jeux et les rangs.
+- `src/data/writing.ts` : les textes inédits d'entraînement.
+- `src/components/Widgets.tsx` : les simulateurs (Ricardo, économies d'échelle, droit de douane / quota, taux de change, effets du change, taux de couverture).

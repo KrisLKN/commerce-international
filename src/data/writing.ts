@@ -1,29 +1,9 @@
-// Questions à rédiger soi-même (restitution) et textes d'entraînement inédits.
+// Textes d'entraînement inédits. Les questions de restitution sont dans course.json.
 // Chaque mot-clé : [libellé affiché, alternatives acceptées (sans accents, en minuscules)].
 
 export type Kw = [string, string[]];
 export type WriteQ = { q: string; kw: Kw[]; model: string };
 export type PracticeText = { id: string; title: string; text: string; qs: WriteQ[] };
-
-// Une question à rédiger à la fin de chaque escale, avant l'épreuve du port.
-export const RECALL: WriteQ[][] = [
-  [{ q: "Rappeler les différentes théories classiques des échanges ainsi que leurs auteurs.", kw: [["Smith", ["smith"]], ["Avantage absolu", ["absolu"]], ["Ricardo", ["ricardo"]], ["Avantage comparatif", ["comparatif"]], ["HOS (Heckscher, Ohlin, Samuelson)", ["hos", "heckscher", "ohlin", "samuelson", "suedois"]], ["Dotation en facteurs", ["dotation", "facteur"]]],
-    model: "Avantage absolu : Adam Smith. Avantage comparatif : Ricardo. Dotation en facteurs de production : Heckscher, Ohlin, Samuelson (HOS)." }],
-  [{ q: "Expliquer ce qu'est le commerce intra-branche selon Krugman.", kw: [["Produits similaires / de même nature", ["similaire", "meme nature", "meme type", "semblable"]], ["Pays aux dotations ou technologies proches", ["dotation", "technologie", "proche"]], ["Différenciation des produits", ["differenci"]], ["Économies d'échelle", ["economie d'echelle", "economies d'echelle", "echelle"]], ["Compétitivité hors-prix / la demande", ["hors-prix", "hors prix", "demande", "image de marque", "qualite"]]],
-    model: "Le commerce intra-branche, ce sont des échanges de produits similaires entre pays aux dotations et technologies proches. Pour Krugman, il repose sur la différenciation des produits (compétitivité hors-prix : qualité, image de marque) et sur les économies d'échelle." }],
-  [{ q: "Préciser les avantages et les inconvénients du libre-échange.", kw: [["Marché plus grand", ["marche"]], ["Concurrence / producteurs plus efficaces", ["concurren", "efficac", "innov"]], ["Variété / choix", ["variete", "choix"]], ["Prix plus bas", ["prix"]], ["Richesse / bien-être", ["richesse", "bien-etre", "bien etre"]], ["Délocalisations", ["delocalis"]], ["Chômage", ["chomage", "emploi"]], ["Perte du métier / savoir-faire", ["metier", "savoir-faire", "savoir faire"]]],
-    model: "Avantages : un marché plus grand ; une concurrence qui rend les producteurs nationaux plus efficaces ; plus de variété ; des prix plus bas ; plus de richesse et de bien-être. Inconvénients : tout le monde n'en profite pas ; les délocalisations entraînent du chômage et la perte du métier quand un secteur entier part (textile des Hauts-de-France)." }],
-  [{ q: "Distinguer les barrières tarifaires et non tarifaires, avec des exemples.", kw: [["Droit de douane", ["douane"]], ["Agit directement sur le prix", ["prix"]], ["Quota", ["quota", "contingent"]], ["Agit sur les quantités", ["quantit"]], ["Normes", ["norme"]], ["Licence", ["licence"]], ["Subvention", ["subvention"]], ["Prix augmenté indirectement", ["indirect"]]],
-    model: "Les barrières tarifaires (droits de douane, taxes sur les importations) augmentent directement le prix des produits importés. Les barrières non tarifaires (quotas, normes techniques et sanitaires, licences d'importation, subventions, restrictions volontaires) agissent sur les quantités et augmentent le prix indirectement." }],
-  [{ q: "Expliquer la protection des industries naissantes selon Friedrich List.", kw: [["List", ["list"]], ["Industrie naissante / en démarrage", ["naissant", "demarrage"]], ["Pas encore compétitive", ["competiti"]], ["Taille / réduire les coûts", ["taille", "cout"]], ["Effet d'expérience", ["experience"]], ["Protection temporaire", ["temporaire", "le temps"]]],
-    model: "Pour Friedrich List (1840), les mesures protectionnistes peuvent protéger les industries naissantes qui, dans leur phase de démarrage, ne sont pas compétitives : elles n'ont pas atteint la taille qui leur permettrait de réduire leurs coûts, et pas encore d'apprentissage par l'expérience. La protection est temporaire, le temps d'atteindre la taille critique." }],
-  [{ q: "Quel est le rôle de l'OMC ?", kw: [["Négociations commerciales", ["negoci"]], ["Règlement des différends / ORD", ["differend", "ord", "conflit"]], ["Examen des politiques commerciales", ["examin", "politiques commerciales", "surveill"]], ["Aide aux pays en développement", ["developpement"]], ["Nation la plus favorisée", ["plus favorisee"]], ["Traitement national", ["traitement national"]], ["Transparence", ["transparence", "previsib"]]],
-    model: "L'OMC (164 membres, Genève) vise le bien-être par l'augmentation de la production et des échanges. Elle encadre les négociations commerciales, règle les différends grâce à l'ORD (négociation ou rétorsion approuvée), examine les politiques commerciales, aide les pays en développement et coopère avec d'autres organisations. Principes : nation la plus favorisée, traitement national, prévisibilité et transparence." }],
-  [{ q: "Quels sont les effets d'une dépréciation de la monnaie ?", kw: [["Exportations favorisées", ["export"]], ["Importations pénalisées", ["import"]], ["Prix des produits importés en hausse / inflation", ["inflation", "prix des produits importes", "importes plus cher", "prix des importes"]], ["Dette en devises plus chère", ["dette"]], ["Plus de touristes étrangers", ["touris"]]],
-    model: "Une dépréciation favorise les exportations (nos produits coûtent moins cher aux étrangers) et pénalise les importations. Le prix des produits importés augmente (inflation), le coût de la dette en devises augmente, et les touristes étrangers sont plus nombreux. Ces effets ne sont pas mécaniques." }],
-  [{ q: "Méthode : comment répondre à « Identifier et caractériser la mesure prise » ?", kw: [["Nommer la mesure (identifier)", ["nomm", "identifi"]], ["Détails du texte (chiffres, produits, pays)", ["texte", "chiffre", "produit", "pays"]], ["Donner la catégorie (caractériser)", ["categorie", "caracteris"]], ["Tarifaire / non tarifaire", ["tarifaire"]]],
-    model: "Identifier : nommer la mesure avec les détails du texte (qui, quoi, combien, sur quels produits). Caractériser : donner sa catégorie du cours, par exemple mesure protectionniste tarifaire ou non tarifaire, ou protectionnisme monétaire." }],
-];
 
 export const TEXTS: PracticeText[] = [
   { id: "t1", title: "Texte inédit n°1 · Véhicules électriques et aéronautique",
@@ -72,14 +52,4 @@ export const TEXTS: PracticeText[] = [
       { q: "E et F sont membres de l'OMC. Quel principe s'applique à l'avantage que E accorde à F ?", kw: [["Nation la plus favorisée", ["plus favorisee"]], ["Étendre l'avantage à tous les partenaires", ["tous", "etendre"]]],
         model: "Le principe de la nation la plus favorisée : un membre qui accorde un avantage à un pays doit l'étendre à l'ensemble des pays avec lesquels il commerce." },
     ] },
-];
-
-// Points absents ou flous dans les documents du cours.
-export const TO_CHECK = [
-  ["Taux de pénétration", "La formule n'est pas dans tes documents. Formule usuelle (hors cours) : importations / (PIB − exportations + importations) × 100, c'est-à-dire la part des importations dans la demande intérieure."],
-  ["Degré d'ouverture", "Ton chapitre 3 donne deux formules : [(M + X) / 2] / PIB × 100 en diapo 7, et (M + X) / PIB en diapo 9. Demande laquelle est attendue."],
-  ["Rôle de l'OMC", "La réponse orale de la prof n'apparaît pas dans la transcription. Le site utilise ton cours écrit (chapitre 1, pages 15 à 18)."],
-  ["Dernière diapo du cours", "Donnée en photocopie : elle n'est pas dans tes fichiers. Vérifie son contenu."],
-  ["« Tentations protectionnistes pour l'emploi et… »", "La fin de la phrase dictée est coupée dans la transcription."],
-  ["Exemple de dévaluation", "L'exemple cité en cours a été mal transcrit (« la chimie »)."],
 ];

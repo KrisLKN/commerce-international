@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
-import { LEVEL_NAMES } from "../data/extra";
+import course from "../data/course.json";
 
 // Positions des 9 escales (8 niveaux + boss) sur la carte du voyage.
-const PORTS: [number, number][] = [[60, 230], [160, 120], [270, 210], [380, 90], [490, 200], [600, 80], [700, 190], [800, 100], [890, 210]];
+// Une escale par niveau du cours, plus le boss : positions réparties en zigzag sur la carte.
+const NP = course.length + 1;
+const PORTS: [number, number][] = Array.from({ length: NP }, (_, i) => [Math.round(55 + (i * 840) / (NP - 1)), i % 2 ? 100 : 215]);
 const LEN = (() => { const c = [0]; for (let i = 1; i < PORTS.length; i++) c.push(c[i - 1] + Math.hypot(PORTS[i][0] - PORTS[i - 1][0], PORTS[i][1] - PORTS[i - 1][1])); return c; })();
 const ROUTE = "M" + PORTS.map((p) => p.join(" ")).join(" L");
 
@@ -15,7 +17,7 @@ export function voyageSvg(from: number, to: number) {
     const boss = i === PORTS.length - 1, past = i < to, cur = i === to;
     const fill = cur ? "#e63a0e" : past ? "#1d1411" : "#ffffff";
     const tc = cur || past ? "#ffffff" : "#5f5753";
-    return `<circle cx="${x}" cy="${y}" r="${cur ? 30 : 25}" fill="${fill}" stroke="${boss ? "#ffb703" : "#1d1411"}" stroke-width="3"/><text x="${x}" y="${y + 8}" text-anchor="middle" style="fill:${tc};font-weight:800;font-size:24px">${boss ? "★" : i + 1}</text>`;
+    return `<circle cx="${x}" cy="${y}" r="${cur ? 28 : 23}" fill="${fill}" stroke="${boss ? "#ffb703" : "#1d1411"}" stroke-width="3"/><text x="${x}" y="${y + 8}" text-anchor="middle" style="fill:${tc};font-weight:800;font-size:22px">${boss ? "★" : i + 1}</text>`;
   }).join("");
   return `<svg viewBox="0 0 950 300" role="img" aria-label="Carte du voyage"><rect width="950" height="300" rx="14" fill="#d9eef5"/>
   <path d="M0 40 Q120 20 240 40 T480 40 T720 40 T950 40" fill="none" stroke="#bfe0ea" stroke-width="3"/><path d="M0 270 Q120 250 240 270 T480 270 T720 270 T950 270" fill="none" stroke="#bfe0ea" stroke-width="3"/>
@@ -23,24 +25,24 @@ export function voyageSvg(from: number, to: number) {
   <g><g transform="scale(1.5)">${SHIP}</g><animateMotion dur="2.6s" fill="freeze" keyPoints="${a};${b}" keyTimes="0;1" calcMode="linear" path="${ROUTE}"/></g></svg>`;
 }
 
-const welcomeSvg = `<svg viewBox="0 0 440 300" role="img" aria-label="Un cargo entre deux continents"><rect width="440" height="300" rx="16" fill="#d9eef5"/>
+const welcomeSvg = (n: number) => `<svg viewBox="0 0 440 300" role="img" aria-label="Un cargo entre deux continents"><rect width="440" height="300" rx="16" fill="#d9eef5"/>
 <circle cx="360" cy="64" r="34" fill="#ffb703"/><path d="M0 200 Q110 180 220 200 T440 200 V300 H0Z" fill="#9fd3e3"/><path d="M0 230 Q110 212 220 230 T440 230 V300 H0Z" fill="#7cc0d6"/>
 <path d="M0 200 L0 130 Q40 110 70 140 L90 200Z" fill="#0b7a3e"/><path d="M440 200 L440 120 Q400 104 372 136 L350 200Z" fill="#0b7a3e"/>
 <g transform="translate(220 196)"><path d="M-110 0 L110 0 L92 34 L-92 34Z" fill="#1d1411"/><rect x="-96" y="-28" width="36" height="28" fill="#e63a0e"/><rect x="-56" y="-28" width="36" height="28" fill="#ffb703"/><rect x="-16" y="-28" width="36" height="28" fill="#0b7a3e"/><rect x="24" y="-28" width="36" height="28" fill="#e63a0e"/><rect x="-76" y="-54" width="36" height="26" fill="#0b7a3e"/><rect x="-36" y="-54" width="36" height="26" fill="#e63a0e"/><rect x="66" y="-46" width="30" height="46" fill="#fff" stroke="#1d1411" stroke-width="3"/><rect x="74" y="-38" width="14" height="10" fill="#d9eef5"/><rect x="72" y="-64" width="10" height="18" fill="#1d1411"/></g>
-<text x="24" y="44" style="fill:#1d1411;font-weight:800;font-size:22px">8 escales</text><text x="24" y="68" style="fill:#1d1411;font-size:15px">1 boss final</text></svg>`;
+<text x="24" y="44" style="fill:#1d1411;font-weight:800;font-size:22px">${n} escales</text><text x="24" y="68" style="fill:#1d1411;font-size:15px">1 boss final</text></svg>`;
 
 const bossSvg = `<svg viewBox="0 0 440 260" role="img" aria-label="Le boss final"><rect width="440" height="260" rx="16" fill="#1d1411"/>
 <circle cx="220" cy="120" r="80" fill="#e63a0e"/><circle cx="220" cy="120" r="56" fill="#1d1411"/><path d="M220 72 l13 28 30 3 -23 20 7 30 -27 -16 -27 16 7 -30 -23 -20 30 -3z" fill="#ffb703"/>
 <text x="220" y="232" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:22px">Toutes les questions du cours</text></svg>`;
 
-export function Welcome({ onStart }: { onStart: (name: string) => void }) {
+export function Welcome({ levels, onStart }: { levels: number; onStart: (name: string) => void }) {
   const [name, setName] = useState("");
   return (
     <section className="stage scene">
-      <div className="vis" dangerouslySetInnerHTML={{ __html: welcomeSvg }} />
+      <div className="vis" dangerouslySetInnerHTML={{ __html: welcomeSvg(levels) }} />
       <span className="tag">Bienvenue à bord</span>
       <h1>Le voyage du commerce international</h1>
-      <p className="lead">Tu es le nouveau conseiller commercial d'un cargo. Pour devenir <b>Maître du commerce</b>, tu vas faire escale dans 8 ports. Dans chaque port, tu apprends une partie du cours, tu valides chaque carte, puis tu passes l'épreuve du port. À la fin, le boss final t'attend.</p>
+      <p className="lead">Tu es le nouveau conseiller commercial d'un cargo. Pour devenir <b>Maître du commerce</b>, tu vas faire escale dans {levels} ports. Dans chaque port, tu apprends une partie du cours, tu valides chaque carte, puis tu passes l'épreuve du port. À la fin, le boss final t'attend.</p>
       <div className="rules">
         <div><b>1</b><span>Tu suis le parcours dans l'ordre : pas de raccourci.</span></div>
         <div><b>2</b><span>Chaque carte se valide par une question ou un mini-jeu.</span></div>
@@ -66,12 +68,12 @@ export function Resume({ name, label, onGo }: { name: string; label: string; onG
   );
 }
 
-export function Voyage({ li, title, sub, cards, quizN, onGo }: { li: number; title: string; sub: string; cards: string[]; quizN: number; onGo: () => void }) {
+export function Voyage({ li, n, name, title, sub, cards, quizN, onGo }: { li: number; n: number; name: string; title: string; sub: string; cards: string[]; quizN: number; onGo: () => void }) {
   const svg = useMemo(() => voyageSvg(li - 1, li), [li]);
   return (
     <section className="stage scene">
       <div className="vis sea" dangerouslySetInnerHTML={{ __html: svg }} />
-      <span className="tag">Escale {li + 1} sur 8 · {LEVEL_NAMES[li]}</span>
+      <span className="tag">Escale {li + 1} sur {n} · {name}</span>
       <h1>{title}</h1>
       <p className="lead">{sub}</p>
       <h3>Au programme de ce port</h3>
@@ -81,10 +83,10 @@ export function Voyage({ li, title, sub, cards, quizN, onGo }: { li: number; tit
   );
 }
 
-export function BossIntro({ n, onGo }: { n: number; onGo: () => void }) {
+export function BossIntro({ n, levels, onGo }: { n: number; levels: number; onGo: () => void }) {
   return (
     <section className="stage scene">
-      <div className="vis sea" dangerouslySetInnerHTML={{ __html: voyageSvg(7, 8) }} />
+      <div className="vis sea" dangerouslySetInnerHTML={{ __html: voyageSvg(levels - 1, levels) }} />
       <div className="vis dark" dangerouslySetInnerHTML={{ __html: bossSvg }} />
       <span className="tag">Dernière escale</span>
       <h1>Le boss final</h1>

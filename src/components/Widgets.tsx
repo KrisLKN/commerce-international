@@ -94,7 +94,7 @@ function Change() {
   );
 }
 
-const EFF = [["Exportations", "Favorisées", "Pénalisées"], ["Importations", "Pénalisées", "Favorisées"], ["Prix des produits importés", "Augmente (inflation)", "Baisse"], ["Coût de la dette en devises", "Augmente", "Baisse"], ["Touristes étrangers", "Plus nombreux", "Moins nombreux"], ["Investir chez nous, pour un étranger", "Moins coûteux", "Plus coûteux"], ["Investir à l'étranger", "Plus coûteux", "Moins coûteux"]];
+const EFF = [["Exportations", "Favorisées", "Pénalisées"], ["Importations", "Pénalisées", "Favorisées"], ["Prix des produits importés", "Augmente (inflation)", "Baisse"], ["Coût de la dette en devises", "Augmente", "Baisse"], ["Touristes étrangers", "Plus nombreux", "Moins nombreux"], ["Investir chez nous, pour un étranger", "Moins coûteux", "Plus coûteux"], ["Investir à l'étranger", "Plus coûteux", "Moins coûteux"], ["Voyages à l'étranger des touristes nationaux", "Plus chers", "Moins chers"]];
 function Effets() {
   const [k, setK] = useState(1);
   return (
