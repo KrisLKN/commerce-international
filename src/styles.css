@@ -152,3 +152,12 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .doc{border-left:5px solid var(--ink);background:var(--soft);padding:14px 18px;border-radius:0 8px 8px 0;margin:10px 0}
 .doc p{font-size:17px;line-height:1.65;margin:.4em 0 0}
 .practice{margin-top:22px}
+/* choix de version */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:8px 0 10px}
+.mode{display:grid;gap:6px;text-align:left;padding:18px;border-radius:10px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:16px/1.45 "Instrument Sans",sans-serif;cursor:pointer}
+.mode.ex{border-color:var(--acc);background:var(--soft)}
+.mode .mt{font:800 32px "Sofia Sans Condensed",sans-serif;line-height:1}
+.mode .md{font-weight:800;color:var(--accT);font-size:18px}
+.mode b{margin-top:6px}
+.mode:hover{transform:translateY(-2px)}
+.scene .namef{margin:14px 0 4px}

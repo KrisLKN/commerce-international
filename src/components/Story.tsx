@@ -35,47 +35,59 @@ const bossSvg = `<svg viewBox="0 0 440 260" role="img" aria-label="Le boss final
 <circle cx="220" cy="120" r="80" fill="#e63a0e"/><circle cx="220" cy="120" r="56" fill="#1d1411"/><path d="M220 72 l13 28 30 3 -23 20 7 30 -27 -16 -27 16 7 -30 -23 -20 30 -3z" fill="#ffb703"/>
 <text x="220" y="232" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:22px">Toutes les questions du cours</text></svg>`;
 
-export function Welcome({ levels, onStart }: { levels: number; onStart: (name: string) => void }) {
+type Mode = "express" | "complet";
+
+export function Welcome({ levels, onStart }: { levels: number; onStart: (name: string, mode: Mode) => void }) {
   const [name, setName] = useState("");
+  const start = (mode: Mode) => onStart(name.trim() || "Matelot", mode);
   return (
     <section className="stage scene">
       <div className="vis" dangerouslySetInnerHTML={{ __html: welcomeSvg(levels) }} />
       <span className="tag">Bienvenue à bord</span>
       <h1>Le voyage du commerce international</h1>
-      <p className="lead">Tu es le nouveau conseiller commercial d'un cargo. Pour devenir <b>Maître du commerce</b>, tu vas faire escale dans {levels} ports. Dans chaque port, tu apprends une partie du cours, tu valides chaque carte, puis tu passes l'épreuve du port. À la fin, le boss final t'attend.</p>
-      <div className="rules">
-        <div><b>1</b><span>Tu suis le parcours dans l'ordre : pas de raccourci.</span></div>
-        <div><b>2</b><span>Chaque carte se valide par une question ou un mini-jeu.</span></div>
-        <div><b>3</b><span>70 % à l'épreuve du port pour reprendre la mer.</span></div>
-        <div><b>4</b><span>Une fois le boss vaincu, tout le cours devient libre d'accès.</span></div>
+      <p className="lead">{levels} escales dans l'ordre, une épreuve à chaque port (70 % pour repartir), puis le boss final.</p>
+      <label className="namef">Ton prénom de capitaine<input id="cap-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex. Kris" maxLength={24} /></label>
+      <h3>Choisis ta version</h3>
+      <div className="modes">
+        <button className="mode ex" type="button" onClick={() => start("express")}>
+          <span className="mt">Express</span><span className="md">≈ 1 h</span>
+          <span>L'essentiel en schémas : 24 cartes visuelles, épreuves de 4-5 questions, boss de 25 questions.</span>
+          <b>Embarquer en express →</b>
+        </button>
+        <button className="mode" type="button" onClick={() => start("complet")}>
+          <span className="mt">Complète</span><span className="md">≈ 4 h 30</span>
+          <span>Toutes les notions des PDF : 72 cartes, rédactions, texte inédit, boss de 133 questions.</span>
+          <b>Embarquer en version complète →</b>
+        </button>
       </div>
-      <form className="row" onSubmit={(e) => { e.preventDefault(); onStart(name.trim() || "Matelot"); }}>
-        <label className="namef">Ton prénom de capitaine<input id="cap-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex. Kris" maxLength={24} /></label>
-        <button className="btn fill big-btn" type="submit">Embarquer →</button>
-      </form>
+      <p className="note">Durées estimées, pas mesurées. Tu pourras changer de version en cours de route.</p>
     </section>
   );
 }
 
-export function Resume({ name, label, onGo }: { name: string; label: string; onGo: () => void }) {
+export function Resume({ name, label, mode, onGo, onSwitch }: { name: string; label: string; mode: Mode; onGo: () => void; onSwitch: () => void }) {
   return (
     <section className="stage scene">
       <span className="tag">Bon retour à bord</span>
       <h1>Content de te revoir, {name}.</h1>
-      <p className="lead">Ton voyage reprend là où tu l'as laissé : <b>{label}</b>.</p>
-      <div className="row"><button className="btn fill big-btn" onClick={onGo}>Reprendre le voyage →</button></div>
+      <p className="lead">Version <b>{mode === "express" ? "express (≈ 1 h)" : "complète (≈ 4 h 30)"}</b>. Tu reprends à : <b>{label}</b>.</p>
+      <div className="row">
+        <button className="btn fill big-btn" onClick={onGo}>Reprendre le voyage →</button>
+        <button className="btn" onClick={onSwitch}>{mode === "express" ? "Passer en version complète" : "Passer en version express (≈ 1 h)"}</button>
+      </div>
+      <p className="note">Changer de version garde tes escales réussies et te place au début de l'escale en cours.</p>
     </section>
   );
 }
 
-export function Voyage({ li, n, name, title, sub, cards, quizN, onGo }: { li: number; n: number; name: string; title: string; sub: string; cards: string[]; quizN: number; onGo: () => void }) {
+export function Voyage({ li, n, name, title, sub, cards, quizN, express, onGo }: { li: number; n: number; name: string; title: string; sub: string; cards: string[]; quizN: number; express?: boolean; onGo: () => void }) {
   const svg = useMemo(() => voyageSvg(li - 1, li), [li]);
   return (
     <section className="stage scene">
       <div className="vis sea" dangerouslySetInnerHTML={{ __html: svg }} />
-      <span className="tag">Escale {li + 1} sur {n} · {name}</span>
+      <span className="tag">Escale {li + 1} sur {n} · {name}{express ? " · express" : ""}</span>
       <h1>{title}</h1>
-      <p className="lead">{sub}</p>
+      {!express && <p className="lead">{sub}</p>}
       <h3>Au programme de ce port</h3>
       <ol className="mission">{cards.map((c) => <li key={c}>{c}</li>)}<li><b>Épreuve du port : {quizN} questions, 70 % pour repartir</b></li></ol>
       <div className="row"><button className="btn fill big-btn" onClick={onGo}>Débarquer →</button></div>
@@ -96,7 +108,7 @@ export function BossIntro({ n, levels, onGo }: { n: number; levels: number; onGo
   );
 }
 
-export function Ending({ name, pct, xp, onMap }: { name: string; pct: number; xp: number; onMap: () => void }) {
+export function Ending({ name, pct, xp, mode, onMap }: { name: string; pct: number; xp: number; mode: Mode; onMap: () => void }) {
   return (
     <section className="stage scene">
       <div className="diploma">
@@ -104,9 +116,9 @@ export function Ending({ name, pct, xp, onMap }: { name: string; pct: number; xp
         <h1>Maître du commerce international</h1>
         <p>décerné à</p>
         <b className="dname">{name}</b>
-        <p>Boss final réussi à <b>{pct} %</b> · {xp} XP</p>
+        <p>{mode === "express" ? "Version express · " : ""}Boss final réussi à <b>{pct} %</b> · {xp} XP</p>
       </div>
-      <p className="lead">Le voyage est terminé. Tout le cours est maintenant libre d'accès : tu peux revoir n'importe quelle escale, refaire les épreuves et retenter le boss.</p>
+      <p className="lead">Le voyage est terminé. Tout le cours est maintenant libre d'accès{mode === "express" ? ", y compris le détail de la version complète" : ""} : revois une escale, refais une épreuve ou retente le boss.</p>
       <div className="row"><button className="btn fill big-btn" onClick={onMap}>Ouvrir la carte libre →</button></div>
     </section>
   );

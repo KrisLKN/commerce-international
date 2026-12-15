@@ -208,6 +208,59 @@
     },
     "h": "<p>Au partiel, personne ne te propose 4 réponses. Écris la tienne sans regarder le cours, puis corrige-toi.</p>"
    }
+  ],
+  "express": [
+   {
+    "t": "Les 3 théories classiques",
+    "v": "<svg viewBox=\"0 0 360 330\" role=\"img\" style=\"max-height:none\"><rect x=\"8\" y=\"10\" width=\"344\" height=\"96\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"24\" y=\"44\" text-anchor=\"start\" style=\"fill:#fff;font-size:22px;font-weight:800\">SMITH</text><text x=\"24\" y=\"70\" text-anchor=\"start\" style=\"fill:#fff;font-size:16px;font-weight:500\">avantage absolu</text><text x=\"336\" y=\"58\" text-anchor=\"end\" style=\"fill:#ffd8cc;font-size:17px;font-weight:800\">le meilleur</text><rect x=\"8\" y=\"116\" width=\"344\" height=\"96\" rx=\"10\" fill=\"#1d1411\"/><text x=\"24\" y=\"150\" text-anchor=\"start\" style=\"fill:#fff;font-size:22px;font-weight:800\">RICARDO</text><text x=\"24\" y=\"176\" text-anchor=\"start\" style=\"fill:#fff;font-size:16px;font-weight:500\">avantage comparatif</text><text x=\"336\" y=\"164\" text-anchor=\"end\" style=\"fill:#ffd8cc;font-size:17px;font-weight:800\">le moins mauvais</text><rect x=\"8\" y=\"222\" width=\"344\" height=\"96\" rx=\"10\" fill=\"#5f5753\"/><text x=\"24\" y=\"256\" text-anchor=\"start\" style=\"fill:#fff;font-size:22px;font-weight:800\">HOS</text><text x=\"24\" y=\"282\" text-anchor=\"start\" style=\"fill:#fff;font-size:16px;font-weight:500\">dotation en facteurs</text><text x=\"336\" y=\"270\" text-anchor=\"end\" style=\"fill:#ffd8cc;font-size:17px;font-weight:800\">facteur abondant</text></svg>",
+    "w": "",
+    "h": "<p>Chaque pays <b>se spécialise</b> puis <b>échange</b> : le bien-être de tous augmente.</p>",
+    "m": "Smith = le meilleur · Ricardo = le moins mauvais · HOS = facteur abondant. Pas Krugman : il n'est pas classique.",
+    "check": {
+     "q": "Un pays n'est le meilleur dans rien. Quelle théorie lui dit quand même d'échanger ?",
+     "o": [
+      "Ricardo : l'avantage comparatif",
+      "Smith : l'avantage absolu",
+      "Les mercantilistes",
+      "Krugman : l'intra-branche"
+     ],
+     "e": "Il se spécialise là où il est le moins mauvais."
+    }
+   },
+   {
+    "t": "Ricardo : teste toi-même",
+    "v": "",
+    "w": "ricardo",
+    "h": "<p>Le Portugal est meilleur partout. Compare les <b>rapports</b> : il se spécialise là où son avance est la plus grande.</p>",
+    "m": "On compare les rapports de temps, pas les temps.",
+    "check": {
+     "q": "Avec les valeurs de départ, où le Portugal se spécialise-t-il ?",
+     "o": [
+      "Dans le vin",
+      "Dans le drap",
+      "Dans les deux",
+      "Dans aucun"
+     ],
+     "e": "80/120 = 0,67 contre 90/100 = 0,9."
+    }
+   },
+   {
+    "t": "Se protéger ou s'ouvrir ?",
+    "v": "<svg viewBox=\"0 0 360 250\" role=\"img\" style=\"max-height:none\"><rect x=\"8\" y=\"10\" width=\"166\" height=\"230\" rx=\"10\" fill=\"#ffd8cc\"/><rect x=\"186\" y=\"10\" width=\"166\" height=\"230\" rx=\"10\" fill=\"#dff1e6\"/><text x=\"91\" y=\"42\" text-anchor=\"middle\" style=\"font-size:16px;font-weight:800\">MERCANTILISTES</text><path d=\"M91 62 L141 80 L141 130 Q141 172 91 188 Q41 172 41 130 L41 80 Z\" fill=\"#e63a0e\"/><text x=\"91\" y=\"136\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">se</text><text x=\"91\" y=\"158\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">protéger</text><text x=\"91\" y=\"222\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">exporter + / importer −</text><text x=\"269\" y=\"42\" text-anchor=\"middle\" style=\"font-size:16px;font-weight:800\">ADAM SMITH</text><rect x=\"229\" y=\"70\" width=\"80\" height=\"110\" rx=\"4\" fill=\"#1d1411\"/><rect x=\"239\" y=\"80\" width=\"30\" height=\"90\" rx=\"2\" fill=\"#dff1e6\"/><text x=\"269\" y=\"222\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">s'ouvrir : marché ↑</text></svg>",
+    "w": "",
+    "h": "<p>Mercantilistes (XVIe-XVIIe s.) : accumuler les richesses, chercher un <b>excédent commercial</b>. Smith : le <b>libre-échange</b>.</p>",
+    "m": "Mercantilistes = se protéger. Smith = s'ouvrir.",
+    "check": {
+     "q": "Que recherchent les mercantilistes ?",
+     "o": [
+      "Un excédent commercial",
+      "Le libre-échange total",
+      "Un déficit commercial",
+      "Des quotas à l'export"
+     ],
+     "e": "Exporter beaucoup, importer peu, accumuler les métaux précieux."
+    }
+   }
   ]
  },
  {
@@ -272,7 +325,7 @@
    },
    {
     "t": "Les fondements du libre-échange pour Krugman",
-    "v": "",
+    "v": "<svg viewBox=\"0 0 360 300\" role=\"img\" style=\"max-height:none\"><text x=\"90\" y=\"24\" text-anchor=\"middle\" style=\"font-size:17px;font-weight:800\">Différenciation</text><rect x=\"14\" y=\"40\" width=\"44\" height=\"80\" rx=\"10\" fill=\"#e63a0e\"/><rect x=\"14\" y=\"64\" width=\"44\" height=\"26\" rx=\"0\" fill=\"#ffd8cc\"/><rect x=\"70\" y=\"40\" width=\"44\" height=\"80\" rx=\"10\" fill=\"#1d1411\"/><rect x=\"70\" y=\"64\" width=\"44\" height=\"26\" rx=\"0\" fill=\"#ffd8cc\"/><rect x=\"126\" y=\"40\" width=\"44\" height=\"80\" rx=\"10\" fill=\"#5f5753\"/><rect x=\"126\" y=\"64\" width=\"44\" height=\"26\" rx=\"0\" fill=\"#ffd8cc\"/><text x=\"90\" y=\"146\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:500\">même produit,</text><text x=\"90\" y=\"166\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:500\">perçu comme unique</text><text x=\"270\" y=\"24\" text-anchor=\"middle\" style=\"font-size:17px;font-weight:800\">Économies d'échelle</text><line x1=\"196\" y1=\"130\" x2=\"350\" y2=\"130\" stroke=\"#1d1411\" stroke-width=\"2\"/><line x1=\"196\" y1=\"130\" x2=\"196\" y2=\"36\" stroke=\"#1d1411\" stroke-width=\"2\"/><path d=\"M200 44 C230 100 270 116 346 122\" fill=\"none\" stroke=\"#e63a0e\" stroke-width=\"4\"/><text x=\"204\" y=\"34\" text-anchor=\"start\" style=\"font-size:13px;font-weight:500\">coût/unité</text><text x=\"300\" y=\"150\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">quantité →</text><rect x=\"8\" y=\"196\" width=\"344\" height=\"92\" rx=\"10\" fill=\"#ffd8cc\"/><text x=\"180\" y=\"228\" text-anchor=\"middle\" style=\"font-size:18px;font-weight:800\">compétitivité HORS-PRIX</text><text x=\"180\" y=\"256\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:500\">qualité · nature · image de marque</text></svg>",
     "w": "",
     "h": "<p>Ton chapitre 1 (question 6) donne <b>deux fondements</b> du libre-échange pour Krugman :</p>\n<ul><li><b>Les économies d'échelle</b> : baisse des coûts obtenue par une augmentation des quantités produites, avec les mêmes coûts de facteurs de production.</li>\n<li><b>Des effets qualitatifs</b> : la phrase est coupée dans ton PDF (« des effets qualitatifs (les entreprises… »). Dans le reste du cours, la partie qualitative, c'est la <b>différenciation des produits</b> et la <b>compétitivité hors-prix</b>.</li></ul>\n<p>Ton chapitre 1 pose aussi la question 7 : « Quel est le constat de Léontiev sur le commerce international ? ». <b>La réponse n'est pas dans ton PDF.</b> <span class=\"hc\">hors cours</span> Le « paradoxe de Leontief » (1953) : en testant HOS sur les États-Unis, il trouve que le pays, pourtant riche en capital, exporte des biens qui utilisent relativement plus de travail, l'inverse de la prévision.</p>",
     "m": "Krugman : économies d'échelle + effets qualitatifs (différenciation, hors-prix).",
@@ -340,6 +393,42 @@
      "model": "Le commerce intra-branche, ce sont des échanges de produits similaires entre pays aux dotations et technologies proches. Pour Krugman, il repose sur la différenciation des produits (compétitivité hors-prix : qualité, image de marque) et sur les économies d'échelle."
     },
     "h": "<p>Au partiel, personne ne te propose 4 réponses. Écris la tienne sans regarder le cours, puis corrige-toi.</p>"
+   }
+  ],
+  "express": [
+   {
+    "t": "On échange des produits similaires",
+    "v": "<svg viewBox=\"0 0 360 220\" role=\"img\" style=\"max-height:none\"><rect x=\"8\" y=\"16\" width=\"130\" height=\"50\" rx=\"10\" fill=\"#1d1411\"/><text x=\"73.0\" y=\"47.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">France</text><rect x=\"222\" y=\"16\" width=\"130\" height=\"50\" rx=\"10\" fill=\"#1d1411\"/><text x=\"287.0\" y=\"47.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Allemagne</text><rect x=\"145\" y=\"80\" width=\"70\" height=\"26\" rx=\"9\" fill=\"#e63a0e\"/><circle cx=\"161\" cy=\"108\" r=\"7\" fill=\"#1d1411\"/><circle cx=\"199\" cy=\"108\" r=\"7\" fill=\"#1d1411\"/><line x1=\"140\" y1=\"93\" x2=\"137.0\" y2=\"93.0\" stroke=\"#e63a0e\" stroke-width=\"4\"/><polygon points=\"145.0,93.0 133.3,98.7 133.3,87.3\" fill=\"#e63a0e\"/><line x1=\"215\" y1=\"93\" x2=\"214.0\" y2=\"93.0\" stroke=\"#e63a0e\" stroke-width=\"4\"/><polygon points=\"222.0,93.0 210.3,98.7 210.3,87.3\" fill=\"#e63a0e\"/><rect x=\"145\" y=\"130\" width=\"70\" height=\"26\" rx=\"9\" fill=\"#5f5753\"/><circle cx=\"161\" cy=\"158\" r=\"7\" fill=\"#1d1411\"/><circle cx=\"199\" cy=\"158\" r=\"7\" fill=\"#1d1411\"/><line x1=\"222\" y1=\"143\" x2=\"223.0\" y2=\"143.0\" stroke=\"#1d1411\" stroke-width=\"4\"/><polygon points=\"215.0,143.0 226.7,137.3 226.7,148.7\" fill=\"#1d1411\"/><line x1=\"145\" y1=\"143\" x2=\"148.0\" y2=\"143.0\" stroke=\"#1d1411\" stroke-width=\"4\"/><polygon points=\"140.0,143.0 151.7,137.3 151.7,148.7\" fill=\"#1d1411\"/><text x=\"180\" y=\"200\" text-anchor=\"middle\" style=\"font-size:17px;font-weight:800\">des voitures dans les deux sens</text></svg>",
+    "w": "",
+    "h": "<p>C'est le <b>commerce intra-branche</b> : des pays aux technologies proches échangent des biens de même nature. Krugman l'explique par la <b>demande</b>.</p>",
+    "m": "Classiques : biens différents. Krugman : biens similaires (intra-branche).",
+    "check": {
+     "q": "Le commerce intra-branche, c'est…",
+     "o": [
+      "Des pays proches qui échangent des biens de même nature",
+      "Des pays très différents qui échangent des biens différents",
+      "Le commerce dans une entreprise",
+      "L'échange de matières premières"
+     ],
+     "e": "C'est l'essentiel du commerce actuel."
+    }
+   },
+   {
+    "t": "Les 2 moteurs de Krugman",
+    "v": "<svg viewBox=\"0 0 360 300\" role=\"img\" style=\"max-height:none\"><text x=\"90\" y=\"24\" text-anchor=\"middle\" style=\"font-size:17px;font-weight:800\">Différenciation</text><rect x=\"14\" y=\"40\" width=\"44\" height=\"80\" rx=\"10\" fill=\"#e63a0e\"/><rect x=\"14\" y=\"64\" width=\"44\" height=\"26\" rx=\"0\" fill=\"#ffd8cc\"/><rect x=\"70\" y=\"40\" width=\"44\" height=\"80\" rx=\"10\" fill=\"#1d1411\"/><rect x=\"70\" y=\"64\" width=\"44\" height=\"26\" rx=\"0\" fill=\"#ffd8cc\"/><rect x=\"126\" y=\"40\" width=\"44\" height=\"80\" rx=\"10\" fill=\"#5f5753\"/><rect x=\"126\" y=\"64\" width=\"44\" height=\"26\" rx=\"0\" fill=\"#ffd8cc\"/><text x=\"90\" y=\"146\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:500\">même produit,</text><text x=\"90\" y=\"166\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:500\">perçu comme unique</text><text x=\"270\" y=\"24\" text-anchor=\"middle\" style=\"font-size:17px;font-weight:800\">Économies d'échelle</text><line x1=\"196\" y1=\"130\" x2=\"350\" y2=\"130\" stroke=\"#1d1411\" stroke-width=\"2\"/><line x1=\"196\" y1=\"130\" x2=\"196\" y2=\"36\" stroke=\"#1d1411\" stroke-width=\"2\"/><path d=\"M200 44 C230 100 270 116 346 122\" fill=\"none\" stroke=\"#e63a0e\" stroke-width=\"4\"/><text x=\"204\" y=\"34\" text-anchor=\"start\" style=\"font-size:13px;font-weight:500\">coût/unité</text><text x=\"300\" y=\"150\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">quantité →</text><rect x=\"8\" y=\"196\" width=\"344\" height=\"92\" rx=\"10\" fill=\"#ffd8cc\"/><text x=\"180\" y=\"228\" text-anchor=\"middle\" style=\"font-size:18px;font-weight:800\">compétitivité HORS-PRIX</text><text x=\"180\" y=\"256\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:500\">qualité · nature · image de marque</text></svg>",
+    "w": "",
+    "h": "<p>Grâce au hors-prix, une firme peut vendre <b>plus cher</b>. L'export agrandit le marché, donc les économies d'échelle.</p>",
+    "m": "Krugman = différenciation (hors-prix) + économies d'échelle.",
+    "check": {
+     "q": "On parle d'économies d'échelle quand…",
+     "o": [
+      "Le coût unitaire baisse quand on produit plus",
+      "Le prix augmente avec la quantité",
+      "L'État subventionne",
+      "On dévalue la monnaie"
+     ],
+     "e": "Les coûts fixes sont répartis sur plus d'unités."
+    }
    }
   ]
  },
@@ -514,6 +603,42 @@
     },
     "h": "<p>Au partiel, personne ne te propose 4 réponses. Écris la tienne sans regarder le cours, puis corrige-toi.</p>"
    }
+  ],
+  "express": [
+   {
+    "t": "Le libre-échange : la balance",
+    "v": "<svg viewBox=\"0 0 360 330\" role=\"img\" style=\"max-height:none\"><polygon points=\"180,300 160,326 200,326\" fill=\"#1d1411\"/><line x1=\"180\" y1=\"300\" x2=\"180\" y2=\"60\" stroke=\"#1d1411\" stroke-width=\"4\"/><line x1=\"30\" y1=\"70\" x2=\"330\" y2=\"60\" stroke=\"#1d1411\" stroke-width=\"5\"/><text x=\"92\" y=\"40\" text-anchor=\"middle\" style=\"fill:#0b7a3e;font-size:17px;font-weight:800\">AVANTAGES</text><text x=\"268\" y=\"40\" text-anchor=\"middle\" style=\"fill:#e63a0e;font-size:17px;font-weight:800\">INCONVÉNIENTS</text><rect x=\"6\" y=\"84\" width=\"166\" height=\"36\" rx=\"8\" fill=\"#0b7a3e\"/><text x=\"89\" y=\"108\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">marché + grand</text><rect x=\"6\" y=\"126\" width=\"166\" height=\"36\" rx=\"8\" fill=\"#0b7a3e\"/><text x=\"89\" y=\"150\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">producteurs efficaces</text><rect x=\"6\" y=\"168\" width=\"166\" height=\"36\" rx=\"8\" fill=\"#0b7a3e\"/><text x=\"89\" y=\"192\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">plus de variété</text><rect x=\"6\" y=\"210\" width=\"166\" height=\"36\" rx=\"8\" fill=\"#0b7a3e\"/><text x=\"89\" y=\"234\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">prix plus bas</text><rect x=\"6\" y=\"252\" width=\"166\" height=\"36\" rx=\"8\" fill=\"#0b7a3e\"/><text x=\"89\" y=\"276\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">richesse, bien-être</text><rect x=\"188\" y=\"84\" width=\"166\" height=\"36\" rx=\"8\" fill=\"#e63a0e\"/><text x=\"271\" y=\"108\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">pas pour tous</text><rect x=\"188\" y=\"126\" width=\"166\" height=\"36\" rx=\"8\" fill=\"#e63a0e\"/><text x=\"271\" y=\"150\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">délocalisations</text><rect x=\"188\" y=\"168\" width=\"166\" height=\"36\" rx=\"8\" fill=\"#e63a0e\"/><text x=\"271\" y=\"192\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">chômage</text><rect x=\"188\" y=\"210\" width=\"166\" height=\"36\" rx=\"8\" fill=\"#e63a0e\"/><text x=\"271\" y=\"234\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">perte du métier</text></svg>",
+    "w": "",
+    "h": "<p>Libre-échange = <b>abolir les obstacles</b> aux échanges. Il s'oppose au protectionnisme.</p>",
+    "m": "5 avantages, 4 inconvénients : apprends les deux colonnes.",
+    "check": {
+     "q": "Quel est le point de départ des inconvénients selon la correction du test ?",
+     "o": [
+      "Les délocalisations",
+      "Les quotas",
+      "L'OMC",
+      "La dévaluation"
+     ],
+     "e": "Délocalisations → chômage → perte du métier."
+    }
+   },
+   {
+    "t": "Le textile des Hauts-de-France",
+    "v": "<svg viewBox=\"0 0 360 300\" role=\"img\" style=\"max-height:none\"><rect x=\"8\" y=\"10\" width=\"160\" height=\"60\" rx=\"10\" fill=\"#1d1411\"/><text x=\"88.0\" y=\"37.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Pas d'avantage</text><text x=\"88.0\" y=\"58.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">comparatif</text><line x1=\"170\" y1=\"40\" x2=\"182.0\" y2=\"40.0\" stroke=\"#e63a0e\" stroke-width=\"4\"/><polygon points=\"190.0,40.0 178.3,45.7 178.3,34.3\" fill=\"#e63a0e\"/><rect x=\"192\" y=\"10\" width=\"160\" height=\"60\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"272.0\" y=\"37.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Délocalisé</text><text x=\"272.0\" y=\"58.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">en Chine</text><line x1=\"272\" y1=\"72\" x2=\"272.0\" y2=\"92.0\" stroke=\"#e63a0e\" stroke-width=\"4\"/><polygon points=\"272.0,100.0 266.3,88.3 277.7,88.3\" fill=\"#e63a0e\"/><rect x=\"192\" y=\"102\" width=\"160\" height=\"60\" rx=\"10\" fill=\"#1d1411\"/><text x=\"272.0\" y=\"129.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Usines fermées</text><text x=\"272.0\" y=\"150.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">chômage</text><line x1=\"190\" y1=\"132\" x2=\"178.0\" y2=\"132.0\" stroke=\"#e63a0e\" stroke-width=\"4\"/><polygon points=\"170.0,132.0 181.7,126.3 181.7,137.7\" fill=\"#e63a0e\"/><rect x=\"8\" y=\"102\" width=\"160\" height=\"60\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"88.0\" y=\"129.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Métier perdu</text><text x=\"88.0\" y=\"150.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">savoir-faire</text><rect x=\"8\" y=\"196\" width=\"344\" height=\"90\" rx=\"10\" fill=\"#ffd8cc\"/><text x=\"180\" y=\"232\" text-anchor=\"middle\" style=\"font-size:17px;font-weight:800\">Il reste : le textile</text><text x=\"180\" y=\"258\" text-anchor=\"middle\" style=\"font-size:17px;font-weight:800\">à haute valeur ajoutée</text></svg>",
+    "w": "",
+    "h": "<p>L'exemple de la prof pour la question « inconvénients ». Tout le monde ne profite pas du libre-échange.</p>",
+    "m": "Textile HDF : pas d'avantage comparatif → Chine → chômage → métier perdu.",
+    "check": {
+     "q": "Pourquoi le textile est-il parti des Hauts-de-France ?",
+     "o": [
+      "Pas d'avantage comparatif dans cette production",
+      "Un quota l'a interdit",
+      "L'OMC l'a imposé",
+      "À cause du MACF"
+     ],
+     "e": "Il a été délocalisé en Chine."
+    }
+   }
   ]
  },
  {
@@ -680,6 +805,59 @@
      "model": "Les barrières tarifaires (droits de douane, taxes sur les importations) augmentent directement le prix des produits importés. Les barrières non tarifaires (quotas, normes techniques et sanitaires, licences d'importation, subventions, restrictions volontaires) agissent sur les quantités et augmentent le prix indirectement."
     },
     "h": "<p>Au partiel, personne ne te propose 4 réponses. Écris la tienne sans regarder le cours, puis corrige-toi.</p>"
+   }
+  ],
+  "express": [
+   {
+    "t": "Tarifaire ou non tarifaire ?",
+    "v": "<svg viewBox=\"0 0 360 330\" role=\"img\" style=\"max-height:none\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"112\" rx=\"10\" fill=\"#ffd8cc\"/><text x=\"20\" y=\"36\" text-anchor=\"start\" style=\"fill:#e63a0e;font-size:18px;font-weight:800\">TARIFAIRE</text><text x=\"20\" y=\"62\" text-anchor=\"start\" style=\"font-size:15px;font-weight:500\">agit sur le PRIX</text><text x=\"20\" y=\"84\" text-anchor=\"start\" style=\"font-size:15px;font-weight:500\">droit de douane, taxe,</text><text x=\"20\" y=\"104\" text-anchor=\"start\" style=\"font-size:15px;font-weight:500\">prélèvement douanier</text><path d=\"M232 34 h80 l26 26 l-26 26 h-80 z\" fill=\"#e63a0e\"/><circle cx=\"248\" cy=\"60\" r=\"7\" fill=\"#fff\"/><text x=\"292\" y=\"67\" text-anchor=\"middle\" style=\"fill:#fff;font-size:19px;font-weight:800\">+25 %</text><rect x=\"8\" y=\"132\" width=\"344\" height=\"190\" rx=\"10\" fill=\"#eee8e4\"/><text x=\"20\" y=\"160\" text-anchor=\"start\" style=\"font-size:18px;font-weight:800\">NON TARIFAIRE</text><text x=\"20\" y=\"184\" text-anchor=\"start\" style=\"font-size:15px;font-weight:500\">agit sur les QUANTITÉS</text><rect x=\"14\" y=\"198\" width=\"162\" height=\"32\" rx=\"8\" fill=\"#1d1411\"/><text x=\"95\" y=\"220\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">quota</text><rect x=\"184\" y=\"198\" width=\"162\" height=\"32\" rx=\"8\" fill=\"#1d1411\"/><text x=\"265\" y=\"220\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">normes</text><rect x=\"14\" y=\"238\" width=\"162\" height=\"32\" rx=\"8\" fill=\"#1d1411\"/><text x=\"95\" y=\"260\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">licence</text><rect x=\"184\" y=\"238\" width=\"162\" height=\"32\" rx=\"8\" fill=\"#1d1411\"/><text x=\"265\" y=\"260\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">subvention</text><rect x=\"14\" y=\"278\" width=\"162\" height=\"32\" rx=\"8\" fill=\"#1d1411\"/><text x=\"95\" y=\"300\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">restriction volontaire</text><rect x=\"184\" y=\"278\" width=\"162\" height=\"32\" rx=\"8\" fill=\"#1d1411\"/><text x=\"265\" y=\"300\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:800\">malus, interdiction</text></svg>",
+    "w": "",
+    "h": "<p>Le non tarifaire augmente aussi le prix, mais <b>indirectement</b> (coût des normes inclus dans la production).</p>",
+    "m": "Tarifaire = prix, directement. Non tarifaire = quantités, prix indirectement.",
+    "check": {
+     "q": "Une norme sanitaire est une mesure…",
+     "o": [
+      "Non tarifaire",
+      "Tarifaire",
+      "Monétaire",
+      "De rétorsion"
+     ],
+     "e": "Elle impose des contraintes, son coût monte le prix indirectement."
+    }
+   },
+   {
+    "t": "Quota ou droit de douane ?",
+    "v": "",
+    "w": "tarif",
+    "h": "<p>Joue avec Toyota : laisse-le baisser ses prix, puis essaie le quota.</p>",
+    "m": "Le plus efficace selon la prof : le QUOTA. Avec un droit de douane, l'étranger s'adapte.",
+    "check": {
+     "q": "Selon la prof, quel est le moyen le plus efficace pour bloquer les importations ?",
+     "o": [
+      "Le quota",
+      "Le droit de douane",
+      "La subvention",
+      "La norme"
+     ],
+     "e": "Avec un quota, pas une voiture de plus : « clair et net »."
+    }
+   },
+   {
+    "t": "Le protectionnisme monétaire",
+    "v": "<svg viewBox=\"0 0 360 250\" role=\"img\" style=\"max-height:none\"><circle cx=\"80\" cy=\"100\" r=\"62\" fill=\"#e63a0e\"/><text x=\"80\" y=\"114\" text-anchor=\"middle\" style=\"fill:#fff;font-size:44px;font-weight:800\">€</text><line x1=\"80\" y1=\"166\" x2=\"80.0\" y2=\"218.0\" stroke=\"#1d1411\" stroke-width=\"4\"/><polygon points=\"80.0,226.0 74.3,214.3 85.7,214.3\" fill=\"#1d1411\"/><text x=\"80\" y=\"244\" text-anchor=\"middle\" style=\"font-size:16px;font-weight:800\">valeur ↓</text><line x1=\"150\" y1=\"100\" x2=\"178.0\" y2=\"100.0\" stroke=\"#e63a0e\" stroke-width=\"4\"/><polygon points=\"186.0,100.0 174.3,105.7 174.3,94.3\" fill=\"#e63a0e\"/><rect x=\"192\" y=\"30\" width=\"160\" height=\"62\" rx=\"10\" fill=\"#0b7a3e\"/><text x=\"272.0\" y=\"58.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Exportations</text><text x=\"272.0\" y=\"79.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">moins chères ↑</text><rect x=\"192\" y=\"112\" width=\"160\" height=\"62\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"272.0\" y=\"140.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Importations</text><text x=\"272.0\" y=\"161.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">plus chères ↓</text></svg>",
+    "w": "",
+    "h": "<p>Baisser la valeur de sa monnaie : le taux de change devient une <b>arme commerciale</b>.</p>",
+    "m": "Monnaie ↓ → exports ↑, imports ↓.",
+    "check": {
+     "q": "Un pays baisse sa monnaie. Ses exportations…",
+     "o": [
+      "Deviennent moins chères et augmentent",
+      "Deviennent plus chères",
+      "Sont interdites",
+      "Ne changent pas"
+     ],
+     "e": "C'est le protectionnisme monétaire."
+    }
    }
   ]
  },
@@ -853,6 +1031,59 @@
      "model": "Pour Friedrich List (1840), les mesures protectionnistes peuvent protéger les industries naissantes qui, dans leur phase de démarrage, ne sont pas compétitives : elles n'ont pas atteint la taille qui leur permettrait de réduire leurs coûts, et pas encore d'apprentissage par l'expérience. La protection est temporaire, le temps d'atteindre la taille critique."
     },
     "h": "<p>Au partiel, personne ne te propose 4 réponses. Écris la tienne sans regarder le cours, puis corrige-toi.</p>"
+   }
+  ],
+  "express": [
+   {
+    "t": "Si le texte dit… → justification",
+    "v": "<svg viewBox=\"0 0 360 372\" role=\"img\" style=\"max-height:none\"><rect x=\"8\" y=\"6\" width=\"344\" height=\"54\" rx=\"10\" fill=\"#1d1411\"/><text x=\"20\" y=\"28\" text-anchor=\"start\" style=\"fill:#fff;font-size:14px;font-weight:500\">usines qui ferment, salariés</text><text x=\"20\" y=\"50\" text-anchor=\"start\" style=\"fill:#fff;font-size:17px;font-weight:800\">Protéger l'emploi</text><rect x=\"8\" y=\"67\" width=\"344\" height=\"54\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"20\" y=\"89\" text-anchor=\"start\" style=\"fill:#fff;font-size:14px;font-weight:500\">jeune filière, démarrage</text><text x=\"20\" y=\"111\" text-anchor=\"start\" style=\"fill:#fff;font-size:17px;font-weight:800\">Industrie naissante (List 1840)</text><rect x=\"8\" y=\"128\" width=\"344\" height=\"54\" rx=\"10\" fill=\"#1d1411\"/><text x=\"20\" y=\"150\" text-anchor=\"start\" style=\"fill:#fff;font-size:14px;font-weight:500\">secteur en déclin (acier, textile)</text><text x=\"20\" y=\"172\" text-anchor=\"start\" style=\"fill:#fff;font-size:17px;font-weight:800\">Industrie vieillissante</text><rect x=\"8\" y=\"189\" width=\"344\" height=\"54\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"20\" y=\"211\" text-anchor=\"start\" style=\"fill:#fff;font-size:14px;font-weight:500\">leader mondial, aéronautique</text><text x=\"20\" y=\"233\" text-anchor=\"start\" style=\"fill:#fff;font-size:17px;font-weight:800\">Stratégique (Krugman)</text><rect x=\"8\" y=\"250\" width=\"344\" height=\"54\" rx=\"10\" fill=\"#1d1411\"/><text x=\"20\" y=\"272\" text-anchor=\"start\" style=\"fill:#fff;font-size:14px;font-weight:500\">pays sans salaire minimum</text><text x=\"20\" y=\"294\" text-anchor=\"start\" style=\"fill:#fff;font-size:17px;font-weight:800\">Dumping social</text><rect x=\"8\" y=\"311\" width=\"344\" height=\"54\" rx=\"10\" fill=\"#0b7a3e\"/><text x=\"20\" y=\"333\" text-anchor=\"start\" style=\"fill:#fff;font-size:14px;font-weight:500\">CO2, pollution importée</text><text x=\"20\" y=\"355\" text-anchor=\"start\" style=\"fill:#fff;font-size:17px;font-weight:800\">Protectionnisme vert (MACF)</text></svg>",
+    "w": "",
+    "h": "<p>Le protectionnisme a un coût, mais il a des <b>justifications théoriques, sociales et stratégiques</b>.</p>",
+    "m": "6 justifications : emploi · naissante · vieillissante · stratégique · social · vert.",
+    "check": {
+     "q": "Le texte dit : « l'État aide son constructeur aéronautique à rester leader mondial ». Justification ?",
+     "o": [
+      "Politique commerciale stratégique (Krugman)",
+      "Industrie naissante",
+      "Industrie vieillissante",
+      "Dumping social"
+     ],
+     "e": "Coûts fixes élevés, oligopole, champion national."
+    }
+   },
+   {
+    "t": "Naissante ou vieillissante ?",
+    "v": "<svg viewBox=\"0 0 360 290\" role=\"img\" style=\"max-height:none\"><text x=\"90\" y=\"22\" text-anchor=\"middle\" style=\"fill:#e63a0e;font-size:16px;font-weight:800\">NAISSANTE (List)</text><line x1=\"14\" y1=\"190\" x2=\"170\" y2=\"190\" stroke=\"#1d1411\" stroke-width=\"2\"/><rect x=\"14\" y=\"40\" width=\"70\" height=\"150\" fill=\"#ffd8cc\"/><text x=\"49\" y=\"66\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:500\">protection</text><text x=\"49\" y=\"82\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:500\">temporaire</text><line x1=\"14\" y1=\"110\" x2=\"170\" y2=\"110\" stroke=\"#e63a0e\" stroke-dasharray=\"6 5\" stroke-width=\"2\"/><text x=\"168\" y=\"104\" text-anchor=\"end\" style=\"font-size:12px;font-weight:500\">taille critique</text><path d=\"M14 184 C60 176 90 140 120 104 S160 54 170 46\" fill=\"none\" stroke=\"#1d1411\" stroke-width=\"4\"/><text x=\"270\" y=\"22\" text-anchor=\"middle\" style=\"font-size:16px;font-weight:800\">VIEILLISSANTE</text><line x1=\"190\" y1=\"190\" x2=\"350\" y2=\"190\" stroke=\"#1d1411\" stroke-width=\"2\"/><path d=\"M190 50 L240 50 L252 186\" fill=\"none\" stroke=\"#5f5753\" stroke-dasharray=\"6 5\" stroke-width=\"2\"/><path d=\"M190 50 L240 50 C290 70 320 150 350 184\" fill=\"none\" stroke=\"#e63a0e\" stroke-width=\"4\"/><text x=\"300\" y=\"98\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:500\">déclin lissé</text><text x=\"214\" y=\"160\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:500\">choc</text><rect x=\"8\" y=\"214\" width=\"344\" height=\"68\" rx=\"10\" fill=\"#ffd8cc\"/><text x=\"180\" y=\"242\" text-anchor=\"middle\" style=\"font-size:16px;font-weight:800\">naissante : la faire grandir</text><text x=\"180\" y=\"266\" text-anchor=\"middle\" style=\"font-size:16px;font-weight:800\">vieillissante : ralentir le déclin</text></svg>",
+    "w": "",
+    "h": "<p>Naissante : pas encore la <b>taille</b> pour réduire ses coûts, ni l'<b>expérience</b>. Vieillissante : lisser les pertes d'emplois, reconversion sans choc social.</p>",
+    "m": "Naissante = grandir (temporaire). Vieillissante = ralentir le déclin.",
+    "check": {
+     "q": "Pourquoi une industrie naissante n'est-elle pas compétitive ?",
+     "o": [
+      "Pas la taille pour réduire ses coûts, pas d'expérience",
+      "Trop de droits de douane",
+      "Elle est subventionnée",
+      "Elle est en oligopole"
+     ],
+     "e": "List (1840) : protection temporaire."
+    }
+   },
+   {
+    "t": "Stratégique : Airbus contre Boeing",
+    "v": "<svg viewBox=\"0 0 360 250\" role=\"img\" style=\"max-height:none\"><rect x=\"8\" y=\"10\" width=\"160\" height=\"60\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"88.0\" y=\"37.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">AIRBUS</text><text x=\"88.0\" y=\"58.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">champion national</text><text x=\"180\" y=\"46\" text-anchor=\"middle\" style=\"font-size:18px;font-weight:800\">vs</text><rect x=\"192\" y=\"10\" width=\"160\" height=\"60\" rx=\"10\" fill=\"#1d1411\"/><text x=\"272.0\" y=\"37.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">BOEING</text><text x=\"272.0\" y=\"58.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">concurrent</text><rect x=\"8\" y=\"150\" width=\"130\" height=\"50\" rx=\"10\" fill=\"#1d1411\"/><text x=\"73.0\" y=\"181.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">L'État</text><line x1=\"73\" y1=\"148\" x2=\"73.0\" y2=\"84.0\" stroke=\"#e63a0e\" stroke-width=\"4\"/><polygon points=\"73.0,76.0 78.7,87.7 67.3,87.7\" fill=\"#e63a0e\"/><text x=\"150\" y=\"116\" text-anchor=\"start\" style=\"fill:#e63a0e;font-size:15px;font-weight:800\">subventions</text><rect x=\"160\" y=\"132\" width=\"192\" height=\"108\" rx=\"10\" fill=\"#ffd8cc\"/><text x=\"256\" y=\"160\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800\">coûts fixes élevés</text><text x=\"256\" y=\"186\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800\">rendements croissants</text><text x=\"256\" y=\"216\" text-anchor=\"middle\" style=\"fill:#e63a0e;font-size:16px;font-weight:800\">→ oligopole</text></svg>",
+    "w": "",
+    "h": "<p>Le marché mondial ne peut accueillir que <b>peu de producteurs</b> : l'État aide son champion à le conquérir.</p>",
+    "m": "Stratégique = Krugman = subventionner son champion (Airbus vs Boeing).",
+    "check": {
+     "q": "Un oligopole, c'est…",
+     "o": [
+      "Quelques vendeurs, une multitude d'acheteurs",
+      "Un seul vendeur",
+      "Un seul acheteur",
+      "Un marché sans concurrence"
+     ],
+     "e": "Typique des secteurs à coûts fixes élevés."
+    }
    }
   ]
  },
@@ -1035,6 +1266,59 @@
      "model": "L'OMC (164 membres, Genève) vise le bien-être par l'augmentation de la production et des échanges. Elle encadre les négociations commerciales, règle les différends grâce à l'ORD (négociation ou rétorsion approuvée), examine les politiques commerciales, aide les pays en développement et coopère avec d'autres organisations. Principes : nation la plus favorisée, traitement national, prévisibilité et transparence."
     },
     "h": "<p>Au partiel, personne ne te propose 4 réponses. Écris la tienne sans regarder le cours, puis corrige-toi.</p>"
+   }
+  ],
+  "express": [
+   {
+    "t": "Droit de douane : qui gagne, qui perd ?",
+    "v": "<svg viewBox=\"0 0 360 260\" role=\"img\" style=\"max-height:none\"><polygon points=\"180,214 160,240 200,240\" fill=\"#1d1411\"/><line x1=\"180\" y1=\"214\" x2=\"180\" y2=\"150\" stroke=\"#1d1411\" stroke-width=\"4\"/><line x1=\"20\" y1=\"180\" x2=\"340\" y2=\"120\" stroke=\"#1d1411\" stroke-width=\"5\"/><rect x=\"8\" y=\"118\" width=\"150\" height=\"54\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"83.0\" y=\"142.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:16px;font-weight:800\">Consommateurs</text><text x=\"83.0\" y=\"163.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">perdent −</text><rect x=\"202\" y=\"10\" width=\"150\" height=\"46\" rx=\"10\" fill=\"#0b7a3e\"/><text x=\"277.0\" y=\"39.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">État  +</text><rect x=\"202\" y=\"62\" width=\"150\" height=\"46\" rx=\"10\" fill=\"#0b7a3e\"/><text x=\"277.0\" y=\"91.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Producteurs  +</text><text x=\"180\" y=\"258\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:800\">la perte des consommateurs n'est pas compensée</text></svg>",
+    "w": "",
+    "h": "<p>Le protectionnisme crée des <b>distorsions</b>. Et l'autre pays riposte : <b>rétorsion</b>, puis guerre commerciale.</p>",
+    "m": "État +, producteurs +, consommateurs − (non compensé). Riposte = rétorsion.",
+    "check": {
+     "q": "Avec un droit de douane, la perte des consommateurs est-elle compensée par le gain des producteurs ?",
+     "o": [
+      "Non",
+      "Oui, exactement",
+      "Oui, et plus encore",
+      "Il n'y a pas de perte"
+     ],
+     "e": "Phrase clé du chapitre 4."
+    }
+   },
+   {
+    "t": "L'OMC en une image",
+    "v": "<svg viewBox=\"0 0 360 340\" role=\"img\" style=\"max-height:none\"><text x=\"60\" y=\"50\" text-anchor=\"middle\" style=\"fill:#e63a0e;font-size:30px;font-weight:800\">164</text><text x=\"60\" y=\"74\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">membres</text><text x=\"180\" y=\"50\" text-anchor=\"middle\" style=\"fill:#e63a0e;font-size:22px;font-weight:800\">Genève</text><text x=\"180\" y=\"74\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">siège</text><text x=\"300\" y=\"50\" text-anchor=\"middle\" style=\"fill:#e63a0e;font-size:30px;font-weight:800\">97 %</text><text x=\"300\" y=\"74\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">du commerce</text><rect x=\"8\" y=\"96\" width=\"344\" height=\"54\" rx=\"10\" fill=\"#1d1411\"/><text x=\"180\" y=\"120\" text-anchor=\"middle\" style=\"fill:#fff;font-size:16px;font-weight:800\">But : le bien-être par plus</text><text x=\"180\" y=\"140\" text-anchor=\"middle\" style=\"fill:#fff;font-size:16px;font-weight:800\">de production et d'échanges</text><rect x=\"8\" y=\"164\" width=\"344\" height=\"50\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"22\" y=\"186\" text-anchor=\"start\" style=\"fill:#fff;font-size:16px;font-weight:800\">Nation la plus favorisée</text><text x=\"22\" y=\"205\" text-anchor=\"start\" style=\"fill:#fff;font-size:13px;font-weight:500\">un avantage accordé à un pays → à tous</text><rect x=\"8\" y=\"222\" width=\"344\" height=\"50\" rx=\"10\" fill=\"#5f5753\"/><text x=\"22\" y=\"244\" text-anchor=\"start\" style=\"fill:#fff;font-size:16px;font-weight:800\">Traitement national</text><text x=\"22\" y=\"263\" text-anchor=\"start\" style=\"fill:#fff;font-size:13px;font-weight:500\">importé traité comme le produit national</text><rect x=\"8\" y=\"280\" width=\"344\" height=\"50\" rx=\"10\" fill=\"#0b7a3e\"/><text x=\"22\" y=\"302\" text-anchor=\"start\" style=\"fill:#fff;font-size:16px;font-weight:800\">Prévisibilité, transparence</text><text x=\"22\" y=\"321\" text-anchor=\"start\" style=\"fill:#fff;font-size:13px;font-weight:500\">seuls les droits de douane, consolidés</text></svg>",
+    "w": "",
+    "h": "<p>Missions : <b>négocier</b>, <b>régler les différends</b>, <b>examiner</b> les politiques, <b>aider</b> les pays en développement, <b>coopérer</b>.</p>",
+    "m": "164 · Genève · 97 %. 3 principes : NPF, traitement national, transparence.",
+    "check": {
+     "q": "Un avantage accordé au Japon doit l'être aussi au Brésil. Quel principe ?",
+     "o": [
+      "Nation la plus favorisée",
+      "Traitement national",
+      "Transparence",
+      "Rétorsion"
+     ],
+     "e": "Pas de favoritisme entre partenaires."
+    }
+   },
+   {
+    "t": "L'ORD : régler les conflits",
+    "v": "<svg viewBox=\"0 0 360 250\" role=\"img\" style=\"max-height:none\"><rect x=\"110\" y=\"8\" width=\"140\" height=\"50\" rx=\"10\" fill=\"#1d1411\"/><text x=\"180.0\" y=\"39.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Conflit</text><line x1=\"180\" y1=\"60\" x2=\"180.0\" y2=\"80.0\" stroke=\"#e63a0e\" stroke-width=\"4\"/><polygon points=\"180.0,88.0 174.3,76.3 185.7,76.3\" fill=\"#e63a0e\"/><rect x=\"110\" y=\"90\" width=\"140\" height=\"54\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"180.0\" y=\"114.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">ORD</text><text x=\"180.0\" y=\"135.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">de l'OMC</text><line x1=\"150\" y1=\"146\" x2=\"97.1\" y2=\"174.2\" stroke=\"#e63a0e\" stroke-width=\"4\"/><polygon points=\"90.0,178.0 97.7,167.5 103.0,177.5\" fill=\"#e63a0e\"/><line x1=\"210\" y1=\"146\" x2=\"262.9\" y2=\"174.2\" stroke=\"#e63a0e\" stroke-width=\"4\"/><polygon points=\"270.0,178.0 257.0,177.5 262.3,167.5\" fill=\"#e63a0e\"/><rect x=\"8\" y=\"182\" width=\"160\" height=\"56\" rx=\"10\" fill=\"#1d1411\"/><text x=\"88.0\" y=\"216.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Négociation</text><rect x=\"192\" y=\"182\" width=\"160\" height=\"56\" rx=\"10\" fill=\"#1d1411\"/><text x=\"272.0\" y=\"207.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Rétorsion</text><text x=\"272.0\" y=\"228.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">approuvée</text></svg>",
+    "w": "",
+    "h": "<p>Il a un <b>pouvoir de coercition</b>. Limite (texte du test) : les procédures sont <b>très longues</b>.</p>",
+    "m": "ORD = négociation OU rétorsion approuvée.",
+    "check": {
+     "q": "Comment l'ORD règle-t-il un conflit ?",
+     "o": [
+      "Par la négociation ou une rétorsion approuvée",
+      "Par une amende à l'ONU",
+      "En fixant le taux de change",
+      "En fermant les frontières"
+     ],
+     "e": "Organe de règlement des différends."
+    }
    }
   ]
  },
@@ -1236,6 +1520,59 @@
     },
     "h": "<p>Au partiel, personne ne te propose 4 réponses. Écris la tienne sans regarder le cours, puis corrige-toi.</p>"
    }
+  ],
+  "express": [
+   {
+    "t": "Le taux de change : bouge le curseur",
+    "v": "",
+    "w": "change",
+    "h": "<p>Le taux de change, c'est le <b>prix d'une monnaie</b>. Monnaie qui monte = <b>appréciation</b> ; qui baisse = <b>dépréciation</b>.</p>",
+    "m": "EUR/USD 1,11 ↔ USD/EUR 0,90. Change fixe : dévaluer / réévaluer.",
+    "check": {
+     "q": "Si EUR/USD passe de 1,10 à 1,15, l'euro…",
+     "o": [
+      "S'apprécie",
+      "Se déprécie",
+      "Est dévalué",
+      "Ne change pas"
+     ],
+     "e": "Fiche Banque de France."
+    }
+   },
+   {
+    "t": "Les 3 régimes de change",
+    "v": "<svg viewBox=\"0 0 360 270\" role=\"img\" style=\"max-height:none\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"78\" rx=\"10\" fill=\"#ffd8cc\"/><text x=\"20\" y=\"36\" text-anchor=\"start\" style=\"font-size:18px;font-weight:800\">Flottant</text><text x=\"20\" y=\"60\" text-anchor=\"start\" style=\"font-size:14px;font-weight:500\">offre et demande · depuis 1976</text><rect x=\"8\" y=\"96\" width=\"344\" height=\"78\" rx=\"10\" fill=\"#ffd8cc\"/><text x=\"20\" y=\"124\" text-anchor=\"start\" style=\"font-size:18px;font-weight:800\">Fixe</text><text x=\"20\" y=\"148\" text-anchor=\"start\" style=\"font-size:14px;font-weight:500\">Danemark, Zone franc</text><rect x=\"8\" y=\"184\" width=\"344\" height=\"78\" rx=\"10\" fill=\"#ffd8cc\"/><text x=\"20\" y=\"212\" text-anchor=\"start\" style=\"font-size:18px;font-weight:800\">Intermédiaire</text><text x=\"20\" y=\"236\" text-anchor=\"start\" style=\"font-size:14px;font-weight:500\">Chine : panier de devises</text><path d=\"M210 40 l16 -12 l14 18 l16 -10 l16 14 l14 -18 l16 12 l16 -8 l14 10\" fill=\"none\" stroke=\"#e63a0e\" stroke-width=\"3\"/><line x1=\"210\" y1=\"134\" x2=\"340\" y2=\"134\" stroke=\"#1d1411\" stroke-width=\"5\"/><rect x=\"210\" y=\"206\" width=\"130\" height=\"30\" fill=\"#ffc3b0\"/><path d=\"M210 222 l18 -8 l18 10 l18 -9 l18 7 l18 -6 l18 9 l22 -5\" fill=\"none\" stroke=\"#e63a0e\" stroke-width=\"3\"/></svg>",
+    "w": "",
+    "h": "<p>La majorité des pays (52,6 % des membres du FMI) sont en régime <b>intermédiaire</b>.</p>",
+    "m": "Flottant (1976) · Fixe (Danemark) · Intermédiaire (Chine).",
+    "check": {
+     "q": "Le Danemark a un régime de change…",
+     "o": [
+      "Fixe",
+      "Flottant",
+      "Intermédiaire",
+      "Étalon-or"
+     ],
+     "e": "Comme la Zone franc, par rapport à l'euro."
+    }
+   },
+   {
+    "t": "Monnaie qui baisse : les effets",
+    "v": "<svg viewBox=\"0 0 360 330\" role=\"img\" style=\"max-height:none\"><rect x=\"100\" y=\"6\" width=\"160\" height=\"52\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"180.0\" y=\"38.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:17px;font-weight:800\">DÉPRÉCIATION</text><rect x=\"8\" y=\"72\" width=\"344\" height=\"44\" rx=\"10\" fill=\"#eee8e4\"/><text x=\"22\" y=\"100\" text-anchor=\"start\" style=\"font-size:16px;font-weight:500\">Exportations</text><text x=\"340\" y=\"101\" text-anchor=\"end\" style=\"fill:#0b7a3e;font-size:20px;font-weight:800\">↑ favorisées</text><rect x=\"8\" y=\"123\" width=\"344\" height=\"44\" rx=\"10\" fill=\"#eee8e4\"/><text x=\"22\" y=\"151\" text-anchor=\"start\" style=\"font-size:16px;font-weight:500\">Importations</text><text x=\"340\" y=\"152\" text-anchor=\"end\" style=\"fill:#e63a0e;font-size:20px;font-weight:800\">↓ pénalisées</text><rect x=\"8\" y=\"174\" width=\"344\" height=\"44\" rx=\"10\" fill=\"#eee8e4\"/><text x=\"22\" y=\"202\" text-anchor=\"start\" style=\"font-size:16px;font-weight:500\">Prix des importés</text><text x=\"340\" y=\"203\" text-anchor=\"end\" style=\"fill:#e63a0e;font-size:20px;font-weight:800\">↑ inflation</text><rect x=\"8\" y=\"225\" width=\"344\" height=\"44\" rx=\"10\" fill=\"#eee8e4\"/><text x=\"22\" y=\"253\" text-anchor=\"start\" style=\"font-size:16px;font-weight:500\">Dette en devises</text><text x=\"340\" y=\"254\" text-anchor=\"end\" style=\"fill:#e63a0e;font-size:20px;font-weight:800\">↑ plus chère</text><rect x=\"8\" y=\"276\" width=\"344\" height=\"44\" rx=\"10\" fill=\"#eee8e4\"/><text x=\"22\" y=\"304\" text-anchor=\"start\" style=\"font-size:16px;font-weight:500\">Touristes étrangers</text><text x=\"340\" y=\"305\" text-anchor=\"end\" style=\"fill:#0b7a3e;font-size:20px;font-weight:800\">↑ plus nombreux</text></svg>",
+    "w": "",
+    "h": "<p>Appréciation : <b>l'inverse</b>. Les effets ne sont pas mécaniques. Guerre des devises = baisser sa monnaie pour exporter.</p>",
+    "m": "Monnaie faible : exports ↑, imports ↓, prix importés ↑, dette ↑, touristes ↑.",
+    "check": {
+     "q": "Une dépréciation rend le remboursement d'une dette en dollars…",
+     "o": [
+      "Plus cher",
+      "Moins cher",
+      "Gratuit",
+      "Impossible"
+     ],
+     "e": "Il faut plus de monnaie nationale pour rembourser."
+    }
+   }
   ]
  },
  {
@@ -1334,7 +1671,7 @@
    },
    {
     "t": "La balance de 2000 en détail",
-    "v": "",
+    "v": "<svg viewBox=\"0 0 360 262\" role=\"img\" style=\"max-height:none\"><text x=\"180\" y=\"22\" text-anchor=\"middle\" style=\"font-size:17px;font-weight:800\">Soldes courants 2000</text><line x1=\"200\" y1=\"34\" x2=\"200\" y2=\"230\" stroke=\"#1d1411\" stroke-width=\"2\"/><text x=\"192\" y=\"66\" text-anchor=\"end\" style=\"font-size:15px\">Biens</text><rect x=\"200\" y=\"48\" width=\"11\" height=\"26\" rx=\"4\" fill=\"#0b7a3e\"/><text x=\"217\" y=\"67\" text-anchor=\"start\" style=\"font-size:15px;font-weight:800\">+1 722</text><text x=\"192\" y=\"114\" text-anchor=\"end\" style=\"font-size:15px\">Services</text><rect x=\"200\" y=\"96\" width=\"138\" height=\"26\" rx=\"4\" fill=\"#0b7a3e\"/><text x=\"344\" y=\"115\" text-anchor=\"start\" style=\"font-size:15px;font-weight:800\">+20 771</text><text x=\"192\" y=\"162\" text-anchor=\"end\" style=\"font-size:15px\">Revenus</text><rect x=\"200\" y=\"144\" width=\"101\" height=\"26\" rx=\"4\" fill=\"#0b7a3e\"/><text x=\"307\" y=\"163\" text-anchor=\"start\" style=\"font-size:15px;font-weight:800\">+15 110</text><text x=\"208\" y=\"210\" text-anchor=\"start\" style=\"font-size:15px\">Transferts courants</text><rect x=\"100\" y=\"192\" width=\"100\" height=\"26\" rx=\"4\" fill=\"#e63a0e\"/><text x=\"208\" y=\"232\" style=\"font-size:15px;font-weight:800\">−14 940</text><text x=\"180\" y=\"252\" text-anchor=\"middle\" style=\"font-size:14px\">total des transactions courantes : +22 663</text></svg>",
     "w": "",
     "h": "<p>Balance des paiements de la France, présentation simplifiée (année 2000), d'après ton chapitre 3 :</p>\n<div class=\"tw\"><table><thead><tr><th>Poste</th><th>Crédits</th><th>Débits</th><th>Soldes</th></tr></thead><tbody>\n<tr><td><b>1. Transactions courantes</b></td><td>505 120</td><td>482 457</td><td><b>22 663</b></td></tr>\n<tr><td>1.1 Biens</td><td>320 465</td><td>318 743</td><td>1 722</td></tr>\n<tr><td>1.2 Services</td><td>88 474</td><td>67 703</td><td>20 771</td></tr>\n<tr><td>1.3 Revenus</td><td>77 679</td><td>62 569</td><td>15 110</td></tr>\n<tr><td>1.4 Transferts courants</td><td>18 502</td><td>33 442</td><td>−14 940</td></tr>\n<tr><td><b>2. Compte de capital</b></td><td>2 053</td><td>575</td><td>1 478</td></tr>\n<tr><td><b>3. Compte financier</b></td><td>3 488 882</td><td>3 519 568</td><td>−30 686</td></tr>\n<tr><td>3.1 Investissements directs</td><td>70 580</td><td>209 867</td><td>−139 287</td></tr>\n<tr><td>3.2 Investissements de portefeuille</td><td>3 317 611</td><td>3 276 523</td><td>41 088</td></tr>\n<tr><td>3.3 Autres investissements</td><td>92 892</td><td>33 093</td><td>59 799</td></tr>\n<tr><td>3.4 Produits financiers dérivés</td><td>5 050</td><td>5 050</td><td></td></tr>\n<tr><td>3.5 Avoirs de réserve</td><td>2 749</td><td>85</td><td>2 664</td></tr>\n<tr><td><b>4. Erreurs et omissions nettes</b></td><td>6 545</td><td>6 545</td><td></td></tr>\n<tr><td><b>5. Total général</b></td><td>4 002 600</td><td>4 002 600</td><td></td></tr></tbody></table></div>\n<p>Comment lire : chaque solde = crédits − débits (ex. services : 88 474 − 67 703 = 20 771). Le seul solde courant négatif est celui des <b>transferts courants</b>. Le total général des crédits est égal à celui des débits.</p>",
     "m": "Les services ont le plus gros excédent courant (+20 771). Les transferts courants sont le seul solde courant négatif (−14 940).",
@@ -1432,6 +1769,42 @@
       ]
      ],
      "model": "Un cumul de déficits courants peut faire douter de la solvabilité du pays : difficultés de financement, crise du taux de change, recours au FMI. Le déficit est financé par l'étranger, donc les engagements nets augmentent. Mais ce n'est pas automatique : tant que le coût de la dette extérieure reste inférieur au rendement des avoirs à l'étranger, il n'y a pas de problème. Un déficit peut se justifier temporairement s'il finance des biens d'équipement."
+    }
+   }
+  ],
+  "express": [
+   {
+    "t": "Les 2 formules à savoir",
+    "v": "<svg viewBox=\"0 0 360 300\" role=\"img\" style=\"max-height:none\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"128\" rx=\"10\" fill=\"#ffd8cc\"/><text x=\"180\" y=\"38\" text-anchor=\"middle\" style=\"fill:#e63a0e;font-size:18px;font-weight:800\">Taux de couverture</text><text x=\"180\" y=\"72\" text-anchor=\"middle\" style=\"font-size:17px;font-weight:800\">exportations</text><line x1=\"110\" y1=\"82\" x2=\"250\" y2=\"82\" stroke=\"#1d1411\" stroke-width=\"2.5\"/><text x=\"180\" y=\"104\" text-anchor=\"middle\" style=\"font-size:17px;font-weight:800\">importations</text><text x=\"300\" y=\"92\" text-anchor=\"middle\" style=\"font-size:17px;font-weight:800\">× 100</text><text x=\"180\" y=\"128\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:500\">> 100 % : on exporte plus qu'on importe</text><rect x=\"8\" y=\"150\" width=\"344\" height=\"140\" rx=\"10\" fill=\"#eee8e4\"/><text x=\"180\" y=\"180\" text-anchor=\"middle\" style=\"font-size:18px;font-weight:800\">Degré d'ouverture</text><text x=\"180\" y=\"214\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800\">(importations + exportations) / 2</text><line x1=\"40\" y1=\"224\" x2=\"320\" y2=\"224\" stroke=\"#1d1411\" stroke-width=\"2.5\"/><text x=\"180\" y=\"246\" text-anchor=\"middle\" style=\"font-size:17px;font-weight:800\">PIB</text><text x=\"180\" y=\"278\" text-anchor=\"middle\" style=\"font-size:16px;font-weight:800\">× 100</text></svg>",
+    "w": "",
+    "h": "<p>Exemple 2000, biens : 320 465 / 318 743 × 100 ≈ <b>100,5 %</b>. États-Unis, Japon : peu ouverts. Chine : très ouverte.</p>",
+    "m": "Couverture = X / M × 100. Ouverture = [(M + X) / 2] / PIB × 100.",
+    "check": {
+     "q": "Formule du taux de couverture ?",
+     "o": [
+      "(Exportations / Importations) × 100",
+      "(Importations / Exportations) × 100",
+      "(M + X) / PIB",
+      "Crédit − Débit"
+     ],
+     "e": "Au-dessus de 100 : excédent."
+    }
+   },
+   {
+    "t": "La balance des paiements",
+    "v": "<svg viewBox=\"0 0 360 300\" role=\"img\" style=\"max-height:none\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"60\" rx=\"10\" fill=\"#1d1411\"/><text x=\"180\" y=\"34\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">SOLDE = CRÉDIT − DÉBIT</text><text x=\"180\" y=\"56\" text-anchor=\"middle\" style=\"fill:#fff;font-size:12px;font-weight:500\">crédit : exports, revenus reçus · débit : imports</text><rect x=\"8\" y=\"80\" width=\"168\" height=\"98\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"92\" y=\"122\" text-anchor=\"middle\" style=\"fill:#fff;font-size:16px;font-weight:800\">Transactions</text><text x=\"92\" y=\"146\" text-anchor=\"middle\" style=\"fill:#fff;font-size:13px;font-weight:500\">biens, services, revenus</text><rect x=\"184\" y=\"80\" width=\"168\" height=\"98\" rx=\"10\" fill=\"#5f5753\"/><text x=\"268\" y=\"122\" text-anchor=\"middle\" style=\"fill:#fff;font-size:16px;font-weight:800\">Capital</text><text x=\"268\" y=\"146\" text-anchor=\"middle\" style=\"fill:#fff;font-size:13px;font-weight:500\">marques, remise de dette</text><rect x=\"8\" y=\"188\" width=\"168\" height=\"98\" rx=\"10\" fill=\"#5f5753\"/><text x=\"92\" y=\"230\" text-anchor=\"middle\" style=\"fill:#fff;font-size:16px;font-weight:800\">Financier</text><text x=\"92\" y=\"254\" text-anchor=\"middle\" style=\"fill:#fff;font-size:13px;font-weight:500\">investissements</text><rect x=\"184\" y=\"188\" width=\"168\" height=\"98\" rx=\"10\" fill=\"#5f5753\"/><text x=\"268\" y=\"230\" text-anchor=\"middle\" style=\"fill:#fff;font-size:16px;font-weight:800\">Position ext.</text><text x=\"268\" y=\"254\" text-anchor=\"middle\" style=\"fill:#fff;font-size:13px;font-weight:500\">avoirs, engagements</text></svg>",
+    "w": "",
+    "h": "<p>Déficit courant = <b>besoin de financement</b> : doute sur la solvabilité, crise de change, FMI. Mais <b>pas automatique</b>.</p>",
+    "m": "Solde = Crédit − Débit. 4 comptes. Déficit = besoin de financement.",
+    "check": {
+     "q": "Débit supérieur au crédit, c'est…",
+     "o": [
+      "Un déficit (besoin de financement)",
+      "Un excédent",
+      "Un taux de couverture",
+      "Une dévaluation"
+     ],
+     "e": "Crédit > débit = excédent (capacité de financement)."
     }
    }
   ]
@@ -1568,6 +1941,50 @@
      "model": "Identifier : nommer la mesure avec les détails du texte (qui, quoi, combien, sur quels produits). Caractériser : donner sa catégorie du cours, par exemple mesure protectionniste tarifaire ou non tarifaire, ou protectionnisme monétaire."
     },
     "h": "<p>Au partiel, personne ne te propose 4 réponses. Écris la tienne sans regarder le cours, puis corrige-toi.</p>"
+   }
+  ],
+  "express": [
+   {
+    "t": "Le partiel : 2 temps, 2 verbes",
+    "v": "<svg viewBox=\"0 0 360 270\" role=\"img\" style=\"max-height:none\"><rect x=\"8\" y=\"8\" width=\"130\" height=\"70\" rx=\"10\" fill=\"#1d1411\"/><text x=\"73.0\" y=\"40.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Q1 à Q3</text><text x=\"73.0\" y=\"61.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">cours</text><line x1=\"142\" y1=\"43\" x2=\"158.0\" y2=\"43.0\" stroke=\"#e63a0e\" stroke-width=\"4\"/><polygon points=\"166.0,43.0 154.3,48.7 154.3,37.3\" fill=\"#e63a0e\"/><rect x=\"170\" y=\"8\" width=\"182\" height=\"70\" rx=\"10\" fill=\"#e63a0e\"/><text x=\"261.0\" y=\"40.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:18px;font-weight:800\">Questions</text><text x=\"261.0\" y=\"61.0\" text-anchor=\"middle\" style=\"fill:#fff;font-size:15px;font-weight:500\">sur un texte</text><rect x=\"8\" y=\"98\" width=\"344\" height=\"76\" rx=\"10\" fill=\"#ffd8cc\"/><text x=\"22\" y=\"128\" text-anchor=\"start\" style=\"fill:#e63a0e;font-size:18px;font-weight:800\">IDENTIFIER</text><text x=\"22\" y=\"156\" text-anchor=\"start\" style=\"font-size:14px;font-weight:500\">= nommer la mesure + chiffres du texte</text><rect x=\"8\" y=\"184\" width=\"344\" height=\"76\" rx=\"10\" fill=\"#eee8e4\"/><text x=\"22\" y=\"214\" text-anchor=\"start\" style=\"font-size:18px;font-weight:800\">CARACTÉRISER</text><text x=\"22\" y=\"242\" text-anchor=\"start\" style=\"font-size:14px;font-weight:500\">= sa catégorie : tarifaire / non tarif.</text></svg>",
+    "w": "",
+    "h": "<p>Règle d'or : <b>citer le texte</b>, puis <b>nommer la notion du cours</b>. Réponses courtes, mots exacts.</p>",
+    "m": "Identifier = nommer. Caractériser = catégorie. Les deux, toujours.",
+    "check": {
+     "q": "« Caractériser » une mesure, c'est…",
+     "o": [
+      "Donner sa catégorie du cours",
+      "Recopier le texte",
+      "Donner son avis",
+      "Calculer son montant"
+     ],
+     "e": "Ex. : mesure protectionniste tarifaire."
+    }
+   },
+   {
+    "t": "Jeu : caractérise la mesure",
+    "v": "",
+    "w": "",
+    "h": "<p>Termine le jeu pour continuer.</p>",
+    "m": "Taxe = tarifaire. Quota, norme, licence, subvention = non tarifaire. Monnaie = monétaire. Riposte = rétorsion.",
+    "game": "mesure"
+   },
+   {
+    "t": "Question « Quels impacts ? »",
+    "v": "<svg viewBox=\"0 0 360 250\" role=\"img\" style=\"max-height:none\"><line x1=\"30\" y1=\"40\" x2=\"330\" y2=\"40\" stroke=\"#1d1411\" stroke-width=\"4\"/><circle cx=\"60\" cy=\"40\" r=\"12\" fill=\"#e63a0e\"/><text x=\"60\" y=\"22\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800\">Court</text><text x=\"60\" y=\"80\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">rétorsion</text><text x=\"60\" y=\"104\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">recours OMC</text><circle cx=\"180\" cy=\"40\" r=\"12\" fill=\"#e63a0e\"/><text x=\"180\" y=\"22\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800\">Moyen</text><text x=\"180\" y=\"80\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">guerre comm.</text><text x=\"180\" y=\"104\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">contournement</text><text x=\"180\" y=\"128\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">autres partenaires</text><circle cx=\"300\" cy=\"40\" r=\"12\" fill=\"#e63a0e\"/><text x=\"300\" y=\"22\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800\">Long</text><text x=\"300\" y=\"80\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">commerce ↓</text><text x=\"300\" y=\"104\" text-anchor=\"middle\" style=\"font-size:14px;font-weight:500\">incertitude</text><rect x=\"8\" y=\"168\" width=\"344\" height=\"74\" rx=\"10\" fill=\"#ffd8cc\"/><text x=\"180\" y=\"198\" text-anchor=\"middle\" style=\"font-size:16px;font-weight:800\">Puis par acteur :</text><text x=\"180\" y=\"224\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:500\">État + · producteurs + · consommateurs −</text></svg>",
+    "w": "",
+    "h": "<p>Organise toujours par <b>horizon</b>, puis par <b>acteur</b>. Pense à la <b>rétorsion</b>.</p>",
+    "m": "Court (rétorsion, OMC) → moyen (guerre commerciale) → long (ralentissement).",
+    "check": {
+     "q": "Une guerre commerciale et une réorganisation des échanges, c'est un impact à…",
+     "o": [
+      "Moyen terme",
+      "Court terme",
+      "Aucun horizon",
+      "Très court terme"
+     ],
+     "e": "Court : rétorsion, OMC. Long : ralentissement."
+    }
    }
   ]
  }
