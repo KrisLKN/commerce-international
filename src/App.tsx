@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import levelsRaw from "./data/levels.json";
 import questionsRaw from "./data/questions.json";
-import { CHECKS, EXAMPLES, GAMES, INSERTS, LEVEL_NAMES, RANKS, type Check } from "./data/extra";
+import { CHECKS, EXAMPLES, GAMES, INSERTS, LEVEL_NAMES, RANKS, VISUALS, type Check } from "./data/extra";
 import { WIDGETS } from "./components/Widgets";
+import { BossIntro, Ending, Resume, Voyage, Welcome } from "./components/Story";
 
 type Card = { t: string; v: string; w: string; h: string; m: string; ex?: string; check?: Check | null; game?: string };
 type Level = { t: string; s: string; q: string[]; cards: Card[] };
 type Q = { th: string; q: string; o: string[]; a: number; e: string };
-type Save = { xp: number; lv: Record<number, { stars: number; best: number }>; boss?: number; seen?: Record<string, 1> };
+type Save = { xp: number; lv: Record<number, { stars: number; best: number }>; boss?: number; seen?: Record<string, 1>; name?: string; pos?: View; finished?: boolean };
 
 const shuffle = <T,>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const PASS = 0.7;
@@ -20,6 +21,8 @@ const LEVELS: Level[] = (levelsRaw as Level[]).map((l, li) => {
     if (c.w === "gameJus") { card.w = ""; card.game = "justif"; }
     const ex = EXAMPLES.find(([a, b]) => a === li && b === ci);
     if (ex) card.ex = ex[2];
+    const vi = VISUALS.find(([a, b]) => a === li && b === ci);
+    if (vi && !card.v) card.v = vi[2];
     return card;
   });
   INSERTS.filter(([a]) => a === li).sort((x, y) => y[1] - x[1]).forEach(([, pos, id, memo]) => {
@@ -32,26 +35,46 @@ const qFor = (li: number) => QUESTIONS.filter((q) => LEVELS[li].q.includes(q.th)
 
 function load(): Save { try { return { xp: 0, lv: {}, ...JSON.parse(localStorage.getItem("ci-jeu-v1") || "{}") }; } catch { return { xp: 0, lv: {} }; } }
 
-type View = { k: "map" } | { k: "intro"; li: number } | { k: "card"; li: number; ci: number } | { k: "quiz"; li: number | "boss"; retry?: Q[] };
+type View = { k: "welcome" } | { k: "resume" } | { k: "voyage"; li: number } | { k: "bossIntro" } | { k: "ending" } | { k: "map" } | { k: "intro"; li: number } | { k: "card"; li: number; ci: number } | { k: "quiz"; li: number | "boss"; retry?: Q[] };
+type Go = (v: View) => void;
+
+function posLabel(v?: View) {
+  if (!v) return "le départ";
+  if (v.k === "card") return `escale ${v.li + 1}, carte ${v.ci + 1}`;
+  if (v.k === "voyage") return `l'arrivée à l'escale ${v.li + 1}`;
+  if (v.k === "quiz") return v.li === "boss" ? "le boss final" : `l'épreuve de l'escale ${(v.li as number) + 1}`;
+  if (v.k === "bossIntro") return "le boss final";
+  return "le départ";
+}
 
 export default function App() {
   const [save, setSave] = useState<Save>(load);
-  const [view, setView] = useState<View>({ k: "map" });
+  const [view, setView] = useState<View>(() => { const s = load(); return s.finished ? { k: "map" } : s.pos ? { k: "resume" } : { k: "welcome" }; });
   useEffect(() => { try { localStorage.setItem("ci-jeu-v1", JSON.stringify(save)); } catch { /* stockage indisponible */ } }, [save]);
   useEffect(() => { window.scrollTo(0, 0); }, [view]);
   const addXp = (n: number) => setSave((s) => ({ ...s, xp: s.xp + n }));
-  const unlocked = (li: number) => li === 0 || (save.lv[li - 1]?.stars ?? 0) > 0;
-  const bossOpen = (save.lv[LEVELS.length - 1]?.stars ?? 0) > 0;
+  const journey = !save.finished;
+  // En mode voyage, chaque étape est mémorisée pour reprendre au même endroit.
+  const go: Go = (v) => {
+    setView(v);
+    if (["voyage", "card", "bossIntro"].includes(v.k) || (v.k === "quiz" && !v.retry)) setSave((s) => (s.finished ? s : { ...s, pos: v }));
+  };
+  const stage = view.k === "card" || view.k === "voyage" || view.k === "intro" ? (view as { li: number }).li + 1 : view.k === "quiz" && typeof view.li === "number" ? view.li + 1 : null;
 
   return (
     <>
-      <TopBar xp={save.xp} onHome={() => setView({ k: "map" })} />
+      <TopBar xp={save.xp} journey={journey} stage={stage} onHome={() => (journey ? (save.pos ? setView({ k: "resume" }) : setView({ k: "welcome" })) : setView({ k: "map" }))} />
       <main className="pad"><div className="wrap">
-        {view.k === "map" && <MapView save={save} unlocked={unlocked} bossOpen={bossOpen} go={setView} />}
+        {view.k === "welcome" && <Welcome onStart={(name) => { setSave((s) => ({ ...s, name })); go({ k: "voyage", li: 0 }); }} />}
+        {view.k === "resume" && <Resume name={save.name || "Matelot"} label={posLabel(save.pos)} onGo={() => setView(save.pos ?? { k: "voyage", li: 0 })} />}
+        {view.k === "voyage" && <Voyage li={view.li} title={LEVELS[view.li].t} sub={LEVELS[view.li].s} cards={LEVELS[view.li].cards.map((c) => c.t)} quizN={qFor(view.li).length} onGo={() => go({ k: "card", li: view.li, ci: 0 })} />}
+        {view.k === "bossIntro" && <BossIntro n={QUESTIONS.length} onGo={() => go({ k: "quiz", li: "boss" })} />}
+        {view.k === "ending" && <Ending name={save.name || "Matelot"} pct={save.boss ?? 0} xp={save.xp} onMap={() => setView({ k: "map" })} />}
+        {view.k === "map" && <MapView save={save} go={setView} />}
         {view.k === "intro" && <Intro li={view.li} done={!!save.lv[view.li]} go={setView} />}
-        {view.k === "card" && <CardView key={`${view.li}-${view.ci}`} li={view.li} ci={view.ci} go={setView} addXp={addXp}
+        {view.k === "card" && <CardView key={`${view.li}-${view.ci}`} li={view.li} ci={view.ci} go={go} journey={journey} addXp={addXp}
           seen={!!save.seen?.[`${view.li}-${view.ci}`]} markSeen={() => setSave((s) => ({ ...s, seen: { ...s.seen, [`${view.li}-${view.ci}`]: 1 } }))} />}
-        {view.k === "quiz" && <Quiz key={JSON.stringify(view)} li={view.li} retry={view.retry} save={save} setSave={setSave} go={setView} />}
+        {view.k === "quiz" && <Quiz key={JSON.stringify(view)} li={view.li} retry={view.retry} save={save} setSave={setSave} go={go} journey={journey} />}
       </div></main>
     </>
   );
@@ -63,11 +86,11 @@ function rankOf(xp: number) {
   return { name: RANKS[i][1], pct: next ? ((xp - RANKS[i][0]) / (next[0] - RANKS[i][0])) * 100 : 100, next };
 }
 
-function TopBar({ xp, onHome }: { xp: number; onHome: () => void }) {
+function TopBar({ xp, journey, stage, onHome }: { xp: number; journey: boolean; stage: number | null; onHome: () => void }) {
   const r = rankOf(xp);
   return (
     <header className="top pad"><div className="wrap">
-      <button className="home" onClick={onHome}>Commerce<span> international</span></button>
+      <button className="home" onClick={onHome}>{journey ? "Le voyage" : "Carte libre"}{stage ? <span> · escale {stage}/8</span> : null}</button>
       <div className="xpbox"><span className="rank">{r.name}</span><div className="xpbar"><i style={{ width: `${r.pct}%` }} /></div><b>{xp} XP</b></div>
     </div></header>
   );
@@ -78,7 +101,8 @@ function Stars({ n, size = 18 }: { n: number; size?: number }) {
     <svg key={i} width={size} height={size} viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.4L12 17.8 5.4 21.8l1.8-7.4L1.5 9.5 9 8.9z" className={i < n ? "on" : ""} /></svg>))}</span>;
 }
 
-function MapView({ save, unlocked, bossOpen, go }: { save: Save; unlocked: (i: number) => boolean; bossOpen: boolean; go: (v: View) => void }) {
+function MapView({ save, go }: { save: Save; go: Go }) {
+  const unlocked = (_i: number) => true, bossOpen = true;
   const done = LEVELS.filter((_, i) => save.lv[i]?.stars).length;
   const current = LEVELS.findIndex((_, i) => !save.lv[i]?.stars);
   const nodes = [...LEVELS.map((l, i) => ({ i, name: LEVEL_NAMES[i], sub: l.t })), { i: -1, name: "Le boss final", sub: `${QUESTIONS.length} questions de tout le cours` }];
@@ -89,11 +113,9 @@ function MapView({ save, unlocked, bossOpen, go }: { save: Save; unlocked: (i: n
     <>
       <section className="hero">
         <div>
-          <h1>Le jeu du commerce international</h1>
-          <p>8 niveaux pour maîtriser tout le cours, puis un boss final. Chaque carte se valide par une question ou un mini-jeu. Chaque niveau se termine par un quiz : il faut <b>70 %</b> pour débloquer le suivant.</p>
-          <button className="btn dark" onClick={() => go(current === -1 ? { k: "quiz", li: "boss" } : { k: "intro", li: current })}>
-            {current === -1 ? "Affronter le boss final" : done ? `Continuer : niveau ${current + 1}` : "Commencer le niveau 1"}
-          </button>
+          <h1>Carte libre, capitaine {save.name || ""}</h1>
+          <p>Le voyage est terminé : toutes les escales sont ouvertes. Revois une partie du cours, refais une épreuve ou retente le boss final pour améliorer ton score.</p>
+          <button className="btn dark" onClick={() => go({ k: "quiz", li: "boss" })}>Retenter le boss final</button>
         </div>
         <div className="herostats">
           <div><span className="big w">{done}/8</span><span>niveaux réussis</span></div>
@@ -104,12 +126,12 @@ function MapView({ save, unlocked, bossOpen, go }: { save: Save; unlocked: (i: n
       <div className="map" style={{ height: nodes.length * H + 20 }}>
         <svg className="path" viewBox={`0 0 100 ${nodes.length * H + 20}`} preserveAspectRatio="none"><path d={path} /></svg>
         {nodes.map((n, k) => {
-          const boss = n.i === -1, open = boss ? bossOpen : unlocked(n.i), st = boss ? 0 : save.lv[n.i]?.stars ?? 0, cur = !boss && n.i === current;
+          const boss = n.i === -1, open = boss ? bossOpen : unlocked(n.i), st = boss ? 0 : save.lv[n.i]?.stars ?? 0, cur = false;
           return (
             <button key={k} className={`node ${open ? "open" : "locked"} ${cur ? "cur" : ""} ${boss ? "boss" : ""} ${k % 2 ? "r" : "l"}`} style={{ top: k * H + 18, left: `${xs[k]}%` }}
               disabled={!open} onClick={() => go(boss ? { k: "quiz", li: "boss" } : { k: "intro", li: n.i })}>
               <span className="disc">{open ? (boss ? "★" : n.i + 1) : <Lock />}</span>
-              <span className="lbl"><b>{boss ? "Boss" : `Niveau ${n.i + 1}`} · {n.name}</b><span>{n.sub}</span>{!boss && st > 0 && <Stars n={st} />}{!open && <em>{boss ? "Termine le niveau 8" : `Réussis le niveau ${n.i}`}</em>}</span>
+              <span className="lbl"><b>{boss ? "Boss" : `Niveau ${n.i + 1}`} · {n.name}</b><span>{n.sub}</span>{!boss && st > 0 && <Stars n={st} />}</span>
             </button>
           );
         })}
@@ -119,7 +141,7 @@ function MapView({ save, unlocked, bossOpen, go }: { save: Save; unlocked: (i: n
 }
 const Lock = () => <svg width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor" /><path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" strokeWidth="2.4" fill="none" /></svg>;
 
-function Intro({ li, done, go }: { li: number; done: boolean; go: (v: View) => void }) {
+function Intro({ li, done, go }: { li: number; done: boolean; go: Go }) {
   const L = LEVELS[li];
   return (
     <section className="stage intro">
@@ -137,7 +159,7 @@ function Intro({ li, done, go }: { li: number; done: boolean; go: (v: View) => v
   );
 }
 
-function CardView({ li, ci, go, addXp, seen, markSeen }: { li: number; ci: number; go: (v: View) => void; addXp: (n: number) => void; seen: boolean; markSeen: () => void }) {
+function CardView({ li, ci, go, journey, addXp, seen, markSeen }: { li: number; ci: number; go: Go; journey: boolean; addXp: (n: number) => void; seen: boolean; markSeen: () => void }) {
   const L = LEVELS[li], c = L.cards[ci], n = L.cards.length;
   const [checkOk, setCheckOk] = useState(!c.check || seen);
   const [gameOk, setGameOk] = useState(!c.game || seen);
@@ -159,7 +181,7 @@ function CardView({ li, ci, go, addXp, seen, markSeen }: { li: number; ci: numbe
   const missing = !revealOk ? `Ouvre toutes les cartes (${rcOpen}/${rcTotal})` : !gameOk ? "Termine le jeu" : !checkOk ? "Réponds juste à la question de validation" : "";
   return (
     <section className="stage">
-      <div className="shead"><span>Niveau {li + 1} · {LEVEL_NAMES[li]}</span><span className="nw">Carte {ci + 1} / {n}</span></div>
+      <div className="shead"><span>Escale {li + 1} · {LEVEL_NAMES[li]}</span><span className="nw">Carte {ci + 1} / {n}</span></div>
       <div className="bar"><i style={{ width: `${((ci + (ok ? 1 : 0.5)) / (n + 1)) * 100}%` }} /></div>
       <div className="sbody">
         <h2>{c.t}</h2>
@@ -173,9 +195,9 @@ function CardView({ li, ci, go, addXp, seen, markSeen }: { li: number; ci: numbe
         {c.check && <CheckBox c={c.check} solved={checkOk} onSolve={(first) => { setCheckOk(true); if (first) addXp(10); }} />}
       </div>
       <div className="snav">
-        <button className="btn" onClick={() => (ci > 0 ? go({ k: "card", li, ci: ci - 1 }) : go({ k: "intro", li }))}>← Retour</button>
+        <button className="btn" onClick={() => (ci > 0 ? go({ k: "card", li, ci: ci - 1 }) : go(journey ? { k: "voyage", li } : { k: "intro", li }))}>← Carte précédente</button>
         <div className="navr">{!ok && <span className="miss">{missing}</span>}
-          <button className="btn fill" disabled={!ok} onClick={next}>{ci < n - 1 ? "Carte suivante →" : "Passer au quiz du niveau →"}</button></div>
+          <button className="btn fill" disabled={!ok} onClick={next}>{ci < n - 1 ? "Carte suivante →" : "Passer l'épreuve du port →"}</button></div>
       </div>
     </section>
   );
@@ -227,7 +249,7 @@ function Game({ id, done, onDone, addXp }: { id: string; done: boolean; onDone: 
   );
 }
 
-function Quiz({ li, retry, save, setSave, go }: { li: number | "boss"; retry?: Q[]; save: Save; setSave: React.Dispatch<React.SetStateAction<Save>>; go: (v: View) => void }) {
+function Quiz({ li, retry, save, setSave, go, journey }: { li: number | "boss"; retry?: Q[]; save: Save; setSave: React.Dispatch<React.SetStateAction<Save>>; go: Go; journey: boolean }) {
   const boss = li === "boss";
   const list = useMemo(() => shuffle(retry ?? (boss ? QUESTIONS : qFor(li as number))).map((q) => ({ ...q, opts: shuffle(q.o.map((x, k) => ({ x, ok: k === q.a }))) })), []); // eslint-disable-line
   const [i, setI] = useState(0);
@@ -245,7 +267,7 @@ function Quiz({ li, retry, save, setSave, go }: { li: number | "boss"; retry?: Q
     if (finished && !saved) {
       setSaved(true);
       setSave((s) => {
-        if (boss) return { ...s, boss: Math.max(s.boss ?? 0, pct), xp: s.xp + (pass ? 100 : 0) };
+        if (boss) { if (retry) return s; return { ...s, boss: Math.max(s.boss ?? 0, pct), xp: s.xp + (pass && !s.finished ? 100 : 0), finished: s.finished || pass, pos: pass ? undefined : s.pos }; }
         if (retry) return s;
         const prev = s.lv[li as number];
         const first = !prev && pass;
@@ -259,18 +281,20 @@ function Quiz({ li, retry, save, setSave, go }: { li: number | "boss"; retry?: Q
     return (
       <section className="stage result">
         {pass && <Confetti />}
-        <span className="tag">{boss ? "Boss final" : retry ? "Révision des erreurs" : `Fin du niveau ${L + 1}`}</span>
+        <span className="tag">{boss ? "Boss final" : retry ? "Révision des erreurs" : `Épreuve de l'escale ${L + 1}`}</span>
         <div className="score">{pct} %</div>
         {!retry && <Stars n={stars} size={34} />}
-        <p className="lead">{retry ? `${score}/${n} corrigées.` : pass ? (boss ? "Boss vaincu. Tu maîtrises le cours." : L < LEVELS.length - 1 ? `Niveau réussi. Le niveau ${L + 2} est débloqué.` : "Niveau réussi. Le boss final est débloqué.") : "Il faut 70 % pour réussir. Revois tes erreurs, puis retente."}</p>
+        <p className="lead">{retry ? `${score}/${n} corrigées. Repasse maintenant l'épreuve complète pour continuer.` : pass ? (boss ? "Boss vaincu. Tu maîtrises le cours." : L < LEVELS.length - 1 ? `Épreuve réussie. Cap sur l'escale ${L + 2}.` : "Épreuve réussie. Cap sur le boss final.") : "Il faut 70 % pour repartir. Revois tes erreurs, puis retente l'épreuve."}</p>
         {wrong.length > 0 && <div className="rev"><h3>À revoir</h3>{wrong.map((q) => <p key={q.q}><b>{q.q}</b><br />Réponse : {q.o[q.a]}. {q.e}</p>)}</div>}
         <div className="row">
-          {pass && !boss && !retry && L < LEVELS.length - 1 && <button className="btn fill" onClick={() => go({ k: "intro", li: L + 1 })}>Niveau suivant →</button>}
-          {pass && L === LEVELS.length - 1 && !retry && <button className="btn fill" onClick={() => go({ k: "quiz", li: "boss" })}>Affronter le boss final →</button>}
+          {pass && !boss && !retry && L < LEVELS.length - 1 && <button className="btn fill" onClick={() => go(journey ? { k: "voyage", li: L + 1 } : { k: "intro", li: L + 1 })}>{journey ? "Reprendre la mer →" : "Niveau suivant →"}</button>}
+          {pass && L === LEVELS.length - 1 && !retry && <button className="btn fill" onClick={() => go(journey ? { k: "bossIntro" } : { k: "quiz", li: "boss" })}>Cap sur le boss final →</button>}
+          {pass && boss && !retry && journey && <button className="btn fill" onClick={() => go({ k: "ending" })}>Recevoir mon diplôme →</button>}
+          {pass && boss && !retry && !journey && <button className="btn fill" onClick={() => go({ k: "ending" })}>Voir mon diplôme</button>}
           {wrong.length > 0 && <button className={`btn ${pass ? "" : "fill"}`} onClick={() => go({ k: "quiz", li, retry: wrong })}>Refaire mes erreurs</button>}
-          {(!pass || boss) && <button className="btn" onClick={() => go({ k: "quiz", li })}>Retenter {boss ? "le boss" : "le quiz"}</button>}
-          {!boss && <button className="btn" onClick={() => go({ k: "card", li: L, ci: 0 })}>Revoir le cours</button>}
-          <button className="btn" onClick={() => go({ k: "map" })}>Carte du jeu</button>
+          {(!pass || retry || (boss && !journey)) && <button className="btn" onClick={() => go({ k: "quiz", li })}>{retry ? "Repasser l'épreuve complète" : `Retenter ${boss ? "le boss" : "l'épreuve"}`}</button>}
+          {!boss && <button className="btn" onClick={() => go({ k: "card", li: L, ci: 0 })}>Revoir le cours de l'escale</button>}
+          {!journey && <button className="btn" onClick={() => go({ k: "map" })}>Carte libre</button>}
         </div>
       </section>
     );
@@ -278,7 +302,7 @@ function Quiz({ li, retry, save, setSave, go }: { li: number | "boss"; retry?: Q
   const q = list[i];
   return (
     <section className="stage">
-      <div className="shead"><span>{boss ? "Boss final" : `Quiz · niveau ${(li as number) + 1}`}</span><span className="nw">{i + 1} / {n}</span></div>
+      <div className="shead"><span>{boss ? "Boss final" : `Épreuve du port · escale ${(li as number) + 1}`}</span><span className="nw">{i + 1} / {n}</span></div>
       <div className="bar"><i style={{ width: `${(i / n) * 100}%` }} /></div>
       <div className="sbody">
         <div className="qmeta"><span className="tag">{q.th}</span><span>Score {score}</span>{combo >= 2 && <span className="combo">Série × {combo}</span>}</div>
@@ -291,7 +315,7 @@ function Quiz({ li, retry, save, setSave, go }: { li: number | "boss"; retry?: Q
           <div className="row"><button className="btn fill" onClick={() => { setPick(null); setI(i + 1); }} autoFocus>{i + 1 < n ? "Question suivante" : "Voir le résultat"}</button></div>
         </>}
       </div>
-      <div className="snav"><button className="btn" onClick={() => go({ k: "map" })}>Quitter le quiz</button><span className="note">{save.xp} XP</span></div>
+      <div className="snav">{!journey ? <button className="btn" onClick={() => go({ k: "map" })}>Quitter l'épreuve</button> : <span className="note">Réponds pour continuer le voyage</span>}<span className="note">{save.xp} XP</span></div>
     </section>
   );
 }

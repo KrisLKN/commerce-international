@@ -160,3 +160,17 @@ export const INSERTS: [number, number, string, string][] = [
 
 export const LEVEL_NAMES = ["Le port des théories", "L'atelier Krugman", "Le grand marché", "La frontière", "Le conseil des stratèges", "Le tribunal de Genève", "La salle des changes", "L'épreuve du texte"];
 export const RANKS: [number, string][] = [[0, "Apprenti douanier"], [250, "Négociateur"], [600, "Stratège"], [1000, "Expert OMC"], [1500, "Maître du commerce"]];
+
+// Schémas ajoutés aux cartes qui n'en avaient pas : [niveau, carte d'origine, svg].
+const bx = (x: number, y: number, w: number, h: number, t: string, c = "fk", sub = "") =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="${c}"/><text x="${x + w / 2}" y="${y + h / 2 + (sub ? -3 : 5)}" text-anchor="middle" class="t w">${t}</text>${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" class="sm w">${sub}</text>` : ""}`;
+export const VISUALS: [number, number, string][] = [
+  [2, 1, `<svg viewBox="0 0 440 260" role="img"><circle cx="220" cy="130" r="58" class="fa"/><text x="220" y="125" text-anchor="middle" class="t w">Libre-</text><text x="220" y="145" text-anchor="middle" class="t w">échange</text>
+  ${[["Marché ↑", 20, 14], ["Efficacité ↑", 290, 14], ["Variété ↑", 6, 110], ["Prix ↓", 304, 110], ["Richesse ↑", 155, 204]].map(([t, x, y]) => `<line x1="220" y1="130" x2="${+x + 65}" y2="${+y + 22}" class="sk"/>${bx(+x, +y, 130, 44, String(t))}`).join("")}</svg>`],
+  [3, 2, `<svg viewBox="0 0 440 250" role="img"><rect x="200" y="10" width="40" height="230" class="fl"/><text x="220" y="246" text-anchor="middle" class="sm mu">frontière</text>
+  ${[["Quota", "plafond"], ["Normes", "contraintes"], ["Licence", "autorisation"], ["Subvention", "aide nationale"], ["Restriction", "volontaire"]].map(([t, s], i) => `${bx(i % 2 ? 250 : 10, 14 + i * 44, 180, 38, t, i % 2 ? "fa" : "fk", s)}`).join("")}
+  <path d="M190 30 L210 30" class="sa"/><path d="M230 74 L250 74" class="sa"/></svg>`],
+  [7, 4, `<svg viewBox="0 0 440 270" role="img"><rect x="70" y="8" width="300" height="254" rx="8" class="fc" stroke="#1d1411" stroke-width="2"/><text x="220" y="34" text-anchor="middle" class="t">Copie du partiel</text>
+  ${["Q1 · Rappeler (cours)", "Q2 · Préciser (cours)", "Q3 · Inconvénients (cours)", "Q4 · Identifier + caractériser", "Q5 · Autres mesures", "Q6 · Impacts", "Q7 · Rôle de l'OMC"].map((t, i) => `<rect x="90" y="${48 + i * 30}" width="12" height="12" rx="2" class="${i < 3 ? "fk" : "fa"}"/><text x="112" y="${59 + i * 30}" class="sm">${t}</text>`).join("")}
+  <text x="220" y="258" text-anchor="middle" class="sm mu">noir : cours · rouge : texte + cours</text></svg>`],
+];
